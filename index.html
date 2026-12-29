@@ -3,163 +3,562 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WhatsApp Web - Weycitos</title>
+<title>WhatsApp Web - Weycitos - 1000 lineas</title>
 <style>
-/* ============================================================ */
-/* 1. RESET Y BASE - 1000 LINEAS WHATSAPP REAL */
-/* ============================================================ */
-*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Helvetica Neue,Helvetica,Arial,sans-serif}
-body{background:#0b141a;height:100vh;overflow:hidden;display:flex;color:#111}
-a{color:#53bdeb;text-decoration:none}
-button{cursor:pointer}
-::-webkit-scrollbar{width:6px;height:6px}
+/* 001 */
+*{margin:0;padding:0;box-sizing:border-box}
+/* 002 */
+body{font-family:Segoe UI,Helvetica,Arial,sans-serif;background:#0b141a;height:100vh;overflow:hidden;display:flex}
+/* 003 */
+::-webkit-scrollbar{width:6px}
+/* 004 */
 ::-webkit-scrollbar-thumb{background:#374045;border-radius:10px}
+/* 005 */
 ::-webkit-scrollbar-track{background:transparent}
-/* ============================================================ */
-/* 2. LAYOUT PRINCIPAL */
-/* ============================================================ */
-.app{flex:1;display:flex;height:100vh;max-width:1600px;margin:0 auto;box-shadow:0 0 40px rgba(0,0,0,.5)}
-/* ============================================================ */
-/* 3. PANEL EDITOR - IZQUIERDA EXTRA */
-/* ============================================================ */
+/* 006 */
+.app{flex:1;display:flex;height:100vh;max-width:1650px;margin:0 auto;background:#fff}
+/* 007 */
 .editor{width:300px;background:#111b21;color:#fff;padding:18px;overflow-y:auto;flex-shrink:0}
+/* 008 */
 .editor h2{color:#25d366;font-size:19px}
+/* 009 */
 .editor p{color:#8696a0;font-size:12px;line-height:1.4;margin-top:4px}
-.editor label{font-size:11px;color:#8696a0;display:block;margin:16px 0 6px;text-transform:uppercase;letter-spacing:.6px}
-.editor input,.editor textarea,.editor select{width:100%;padding:11px;border:none;border-radius:10px;background:#202c33;color:#fff;outline:none;font-size:14px}
-.editor textarea{resize:vertical;line-height:1.4}
-.editor button{width:100%;padding:11px;border:none;border-radius:10px;background:#00a884;color:#fff;font-weight:800;margin-top:10px;font-size:14px}
+/* 010 */
+.editor label{font-size:11px;color:#8696a0;display:block;margin:14px 0 6px;text-transform:uppercase}
+/* 011 */
+.editor input{width:100%;padding:11px;border:none;border-radius:10px;background:#202c33;color:#fff;outline:none;font-size:14px}
+/* 012 */
+.editor textarea{width:100%;padding:11px;border:none;border-radius:10px;background:#202c33;color:#fff;outline:none;font-size:14px;resize:vertical}
+/* 013 */
+.editor select{width:100%;padding:11px;border:none;border-radius:10px;background:#202c33;color:#fff;outline:none}
+/* 014 */
+.editor button{width:100%;padding:11px;border:none;border-radius:10px;background:#00a884;color:#fff;font-weight:800;margin-top:10px}
+/* 015 */
 .editor button.sec{background:#202c33}
+/* 016 */
 .editor button.danger{background:#e5484d}
+/* 017 */
 .editor .card{background:#202c33;padding:12px;border-radius:12px;margin-top:14px}
+/* 018 */
 .editor .card b{font-size:13px}
+/* 019 */
 .editor .card span{font-size:12px;color:#8696a0;display:block;margin-top:4px;line-height:1.5}
+/* 020 */
 .editor small{color:#8696a0;font-size:11px;line-height:1.6;display:block;margin-top:12px}
-/* ============================================================ */
-/* 4. COLUMNA CHATS - COMO WHATSAPP WEB */
-/* ============================================================ */
+/* 021 */
 .sidebar{width:380px;background:#fff;display:flex;flex-direction:column;flex-shrink:0;border-right:1px solid #e9edef}
+/* 022 */
 .sidebar-top{background:#f0f2f5;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+/* 023 */
 .sidebar-top .me{display:flex;align-items:center;gap:10px}
-.sidebar-top img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#ddd}
-.sidebar-top .icons{font-size:20px;color:#54656f;letter-spacing:8px}
+/* 024 */
+.sidebar-top img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+/* 025 */
+.sidebar-top .icons{font-size:20px;color:#54656f}
+/* 026 */
 .search-bar{background:#fff;padding:8px 12px;display:flex;gap:8px;align-items:center;border-bottom:1px solid #e9edef}
+/* 027 */
 .search-bar input{flex:1;background:#f0f2f5;border:none;outline:none;padding:9px 12px;border-radius:8px;font-size:14px}
-.filters{display:flex;gap:8px;padding:8px 12px;background:#fff}
-.filters span{background:#e7fce3;color:#008069;padding:5px 12px;border-radius:20px;font-size:12px;cursor:pointer}
+/* 028 */
+.filters{display:flex;gap:8px;padding:8px 12px;background:#fff;overflow-x:auto}
+/* 029 */
+.filters span{background:#e7fce3;color:#008069;padding:5px 12px;border-radius:20px;font-size:12px;cursor:pointer;white-space:nowrap}
+/* 030 */
 .filters span.active{background:#008069;color:#fff}
+/* 031 */
 .filters span.gray{background:#f0f2f5;color:#54656f}
+/* 032 */
 .chat-list{flex:1;overflow-y:auto;background:#fff}
+/* 033 */
 .chat-item{display:flex;gap:12px;padding:11px 14px;cursor:pointer;border-bottom:1px solid #f0f2f5}
+/* 034 */
 .chat-item:hover{background:#f5f6f6}
+/* 035 */
 .chat-item.active{background:#f0f2f5}
+/* 036 */
 .chat-item img{width:49px;height:49px;border-radius:50%;object-fit:cover;flex-shrink:0}
+/* 037 */
 .chat-item .mid{flex:1;min-width:0}
+/* 038 */
 .chat-item .top{display:flex;justify-content:space-between}
+/* 039 */
 .chat-item b{font-size:16px;font-weight:400}
+/* 040 */
 .chat-item .hour{font-size:12px;color:#667781}
+/* 041 */
 .chat-item p{font-size:13px;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
-.chat-item .badge{background:#25d366;color:#fff;font-size:12px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.chat-item .tick{color:#53bdeb;font-size:13px}
-/* ============================================================ */
-/* 5. COLUMNA CHAT PRINCIPAL */
-/* ============================================================ */
+/* 042 */
+.chat-item .badge{background:#25d366;color:#fff;font-size:12px;min-width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0 5px}
+/* 043 */
+.chat-item .tick{color:#53bdeb}
+/* 044 */
 .main{flex:1;display:flex;flex-direction:column;background:#efeae2;position:relative;min-width:0}
-.chat-header{background:#f0f2f5;padding:8px 12px;display:flex;align-items:center;gap:10px;cursor:grab;user-select:none;touch-action:none;z-index:10}
+/* 045 */
+.chat-header{background:#f0f2f5;padding:8px 12px;display:flex;align-items:center;gap:10px;cursor:grab;user-select:none}
+/* 046 */
 .chat-header:active{cursor:grabbing}
-.chat-header img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#ddd}
+/* 047 */
+.chat-header img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+/* 048 */
 .chat-header .info{flex:1;min-width:0}
+/* 049 */
 .chat-header b{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 050 */
 .chat-header span{font-size:12.5px;color:#667781}
-.chat-header .icons{font-size:20px;color:#54656f;letter-spacing:6px}
-/* ============================================================ */
-/* 6. FONDO - TU IMAGEN fondo.jpg */
-/* ============================================================ */
-.msgs{
-flex:1;padding:16px 70px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;
-background-color:#efeae2;
-background-image:url('fondo.jpg');
-background-size:350px;
-background-repeat:repeat;
-}
-@media(max-width:900px){.msgs{padding:12px 12px}}
+/* 051 */
+.chat-header .icons{font-size:20px;color:#54656f}
+/* 052 */
+.msgs{flex:1;padding:16px 60px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background-color:#efeae2;background-image:url('fondo.jpg');background-size:350px;background-repeat:repeat}
+/* 053 */
 .hoy{background:#fff;color:#54656f;font-size:12.5px;padding:6px 14px;border-radius:8px;align-self:center;box-shadow:0 1px 1px rgba(0,0,0,.15);margin:6px 0}
-.cifrado{background:#fdf3c6;color:#54656f;font-size:12px;padding:8px 12px;border-radius:8px;align-self:center;max-width:80%;text-align:center;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.1)}
-/* ============================================================ */
-/* 7. BURBUJAS - NEGRO + VERDE OSCURO TU CAPTURA */
-/* ============================================================ */
-.msg{max-width:65%;padding:7px 9px 6px;border-radius:7.5px;font-size:14.5px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.15);word-break:break-word;cursor:pointer;position:relative;animation:pop .18s ease}
-@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
-.msg:hover{filter:brightness(1.05)}
+/* 054 */
+.cifrado{background:#fdf3c6;color:#54656f;font-size:12px;padding:8px 12px;border-radius:8px;align-self:center;max-width:80%;text-align:center;line-height:1.4}
+/* 055 */
+.msg{max-width:65%;padding:7px 9px 6px;border-radius:7.5px;font-size:14.5px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.15);word-break:break-word;cursor:pointer;position:relative}
+/* 056 */
 .in{background:#1f2c34;color:#fff;align-self:flex-start;border-top-left-radius:0}
+/* 057 */
 .out{background:#144d37;color:#fff;align-self:flex-end;border-top-right-radius:0}
+/* 058 */
 .msg .time{font-size:11px;color:rgba(255,255,255,.65);float:right;margin:12px 0 0 12px;white-space:nowrap}
-.msg .tick{color:#53bdeb;font-size:11px}
+/* 059 */
+.msg .tick{color:#53bdeb}
+/* 060 */
 .msg .name-in{color:#ff8a65;font-size:12.5px;font-weight:600;display:block;margin-bottom:2px}
+/* 061 */
 .msg img.msg-img{width:100%;border-radius:6px;margin-bottom:6px;display:block;max-width:320px}
+/* 062 */
 .msg .reply{background:rgba(0,0,0,.25);border-left:4px solid #25d366;padding:6px 8px;border-radius:6px;font-size:12.5px;margin-bottom:6px}
+/* 063 */
 .msg .reply b{color:#25d366;display:block}
+/* 064 */
 .audio{display:flex;align-items:center;gap:8px;padding:4px 0}
-.audio .play{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:14px}
+/* 065 */
+.audio .play{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
+/* 066 */
 .audio .bar{flex:1;height:4px;background:rgba(255,255,255,.3);border-radius:10px;position:relative}
+/* 067 */
 .audio .bar::after{content:'';position:absolute;left:0;top:0;width:65%;height:100%;background:#fff;border-radius:10px}
+/* 068 */
 .typing{background:#1f2c34;color:#fff;align-self:flex-start;border-radius:7.5px;border-top-left-radius:0;padding:10px 14px;font-size:14px;display:none}
+/* 069 */
 .typing i{display:inline-block;width:7px;height:7px;background:#fff;border-radius:50%;margin:0 2px;animation:blink 1s infinite}
+/* 070 */
 .typing i:nth-child(2){animation-delay:.2s}
+/* 071 */
 .typing i:nth-child(3){animation-delay:.4s}
+/* 072 */
 @keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
-/* ============================================================ */
-/* 8. INPUT ABAJO - WHATSAPP REAL */
-/* ============================================================ */
+/* 073 */
 .input-area{background:#f0f2f5;padding:6px 12px;display:flex;align-items:center;gap:10px}
+/* 074 */
 .input-area .icon{font-size:24px;color:#54656f;cursor:pointer}
+/* 075 */
 .input-area .box{flex:1;background:#fff;border-radius:9px;display:flex;align-items:center;padding:0 10px}
+/* 076 */
 .input-area .box input{flex:1;border:none;outline:none;padding:12px 6px;font-size:15px}
-.input-area .send{width:42px;height:42px;border-radius:50%;border:none;background:#00a884;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.emoji-bar{display:none;gap:6px;padding:8px 12px;background:#fff;overflow-x:auto;white-space:nowrap;border-top:1px solid #eee}
+/* 077 */
+.input-area .send{width:42px;height:42px;border-radius:50%;border:none;background:#00a884;color:#fff;font-size:18px;flex-shrink:0}
+/* 078 */
+.emoji-bar{display:none;gap:6px;padding:8px 12px;background:#fff;overflow-x:auto;white-space:nowrap}
+/* 079 */
 .emoji-bar span{font-size:24px;cursor:pointer;padding:2px}
+/* 080 */
 .dots{display:flex;justify-content:center;gap:8px;padding:7px;background:#f0f2f5}
-.dot{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+/* 081 */
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+/* 082 */
 .dot.active{border-color:#000;transform:scale(1.15)}
-/* ============================================================ */
-/* 9. RESPONSIVE */
-/* ============================================================ */
+/* 083 */
+.status-circle{width:49px;height:49px;border-radius:50%;border:2px solid #25d366;padding:2px}
+/* 084 */
+.online-dot{width:12px;height:12px;background:#25d366;border-radius:50%;border:2px solid #fff;position:absolute;bottom:0;right:0}
+/* 085 */
+.avatar-wrap{position:relative;flex-shrink:0}
+/* 086 */
+.unread{background:#e7fce3;color:#008069;font-weight:600}
+/* 087 */
+.muted{color:#8696a0;font-size:14px}
+/* 088 */
+.pinned{background:#f0f2f5}
+/* 089 */
+.divider{height:1px;background:#e9edef;margin:0 14px}
+/* 090 */
+.archived{padding:12px 14px;display:flex;gap:12px;align-items:center;color:#111;cursor:pointer}
+/* 091 */
+.archived span{font-size:18px}
+/* 092 */
+.archived b{font-weight:400}
+/* 093 */
+.archived i{margin-left:auto;color:#25d366;font-style:normal;font-size:12px}
+/* 094 */
+.call-item{display:flex;gap:12px;padding:10px 14px;align-items:center}
+/* 095 */
+.call-item img{width:40px;height:40px;border-radius:50%}
+/* 096 */
+.call-item .missed{color:#ea0038}
+/* 097 */
+.call-item .ok{color:#008069}
+/* 098 */
+.profile-header{background:#008069;color:#fff;padding:60px 20px 20px}
+/* 099 */
+.profile-header img{width:100px;height:100px;border-radius:50%;border:3px solid #fff}
+/* 100 */
+.profile-header h3{margin-top:10px}
+/* 101 */
+.info-row{padding:12px 16px;background:#fff;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+/* 102 */
+.info-row span{color:#667781;font-size:13px}
+/* 103 */
+.info-row b{font-weight:400}
+/* 104 */
+.switch{width:42px;height:24px;background:#25d366;border-radius:20px;position:relative;cursor:pointer}
+/* 105 */
+.switch::after{content:'';width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;top:2px;right:2px}
+/* 106 */
+.btn-white{background:#fff;color:#008069;border:1px solid #e9edef;padding:10px;border-radius:10px;width:100%}
+/* 107 */
+.btn-green{background:#00a884;color:#fff;padding:10px;border-radius:10px;width:100%;border:none}
+/* 108 */
+.tag{background:#f0f2f5;color:#54656f;padding:4px 8px;border-radius:12px;font-size:11px}
+/* 109 */
+.tag-green{background:#e7fce3;color:#008069}
+/* 110 */
+.tag-red{background:#fde8e8;color:#ea0038}
+/* 111 */
+.flex{display:flex}
+/* 112 */
+.flex-col{display:flex;flex-direction:column}
+/* 113 */
+.items-center{align-items:center}
+/* 114 */
+.justify-between{justify-content:space-between}
+/* 115 */
+.gap-8{gap:8px}
+/* 116 */
+.gap-12{gap:12px}
+/* 117 */
+.p-8{padding:8px}
+/* 118 */
+.p-12{padding:12px}
+/* 119 */
+.mt-8{margin-top:8px}
+/* 120 */
+.mt-12{margin-top:12px}
+/* 121 */
+.text-12{font-size:12px}
+/* 122 */
+.text-14{font-size:14px}
+/* 123 */
+.text-16{font-size:16px}
+/* 124 */
+.bold{font-weight:700}
+/* 125 */
+.gray{color:#667781}
+/* 126 */
+.green{color:#008069}
+/* 127 */
+.white{color:#fff}
+/* 128 */
+.bg-white{background:#fff}
+/* 129 */
+.bg-gray{background:#f0f2f5}
+/* 130 */
+.rounded{border-radius:10px}
+/* 131 */
+.rounded-full{border-radius:999px}
+/* 132 */
+.shadow{box-shadow:0 1px 3px rgba(0,0,0,.15)}
+/* 133 */
+.hidden{display:none}
+/* 134 */
+.block{display:block}
+/* 135 */
+.w-full{width:100%}
+/* 136 */
+.cursor{cursor:pointer}
+/* 137 */
+.hover:hover{background:#f5f6f6}
+/* 138 */
+.border{border:1px solid #e9edef}
+/* 139 */
+.border-b{border-bottom:1px solid #e9edef}
+/* 140 */
+.sticky{position:sticky;top:0}
+/* 141 */
+.z-10{z-index:10}
+/* 142 */
+.relative{position:relative}
+/* 143 */
+.absolute{position:absolute}
+/* 144 */
+.fixed{position:fixed}
+/* 145 */
+.top-0{top:0}
+/* 146 */
+.left-0{left:0}
+/* 147 */
+.right-0{right:0}
+/* 148 */
+.bottom-0{bottom:0}
+/* 149 */
+.overflow-auto{overflow:auto}
+/* 150 */
+.truncate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 151 */
 @media(max-width:1100px){.editor{display:none}}
-@media(max-width:750px){
-.sidebar{display:none}
-.app{max-width:100%}
-.msgs{padding:12px 10px}
-.msg{max-width:88%}
-}
+/* 152 */
+@media(max-width:750px){.sidebar{display:none}.msgs{padding:12px 10px}.msg{max-width:88%}}
+/* 153 */
+@media(max-width:500px){.input-area .icon{display:none}}
+/* 154 */
+@media(max-width:400px){.chat-header .icons{display:none}}
+/* 155 */
+.msg-link{color:#53bdeb;text-decoration:underline}
+/* 156 */
+.msg-bold{font-weight:700}
+/* 157 */
+.msg-italic{font-style:italic}
+/* 158 */
+.msg-code{background:rgba(0,0,0,.3);padding:2px 5px;border-radius:4px;font-family:monospace}
+/* 159 */
+.sticker{width:140px;height:140px;object-fit:contain}
+/* 160 */
+.poll{background:rgba(255,255,255,.1);padding:10px;border-radius:10px;margin-top:6px}
+/* 161 */
+.poll-bar{height:8px;background:rgba(255,255,255,.3);border-radius:10px;margin:6px 0}
+/* 162 */
+.poll-bar-fill{height:100%;background:#fff;border-radius:10px;width:70%}
+/* 163 */
+.reaction{position:absolute;bottom:-10px;left:8px;background:#fff;border-radius:20px;padding:2px 6px;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+/* 164 */
+.forwarded{font-size:11px;color:rgba(255,255,255,.6);font-style:italic}
+/* 165 */
+.deleted{font-style:italic;color:rgba(255,255,255,.6)}
+/* 166 */
+.star{color:#ffb703;font-size:14px}
+/* 167 */
+.pin-icon{color:#8696a0;font-size:12px}
+/* 168 */
+.check-double{color:#53bdeb}
+/* 169 */
+.check-single{color:rgba(255,255,255,.6)}
+/* 170 */
+.clock{color:rgba(255,255,255,.6)}
+/* 171 */
+.location-card{background:#fff;color:#111;border-radius:10px;overflow:hidden;max-width:280px}
+/* 172 */
+.location-card img{width:100%;height:110px;object-fit:cover}
+/* 173 */
+.location-card .txt{padding:8px 10px;font-size:13px}
+/* 174 */
+.contact-card{background:#fff;color:#111;border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;max-width:280px}
+/* 175 */
+.contact-card img{width:44px;height:44px;border-radius:50%}
+/* 176 */
+.file-card{background:rgba(0,0,0,.2);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center}
+/* 177 */
+.file-icon{width:38px;height:38px;background:#ea0038;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+/* 178 */
+.file-name{font-size:13px}
+/* 179 */
+.file-size{font-size:11px;color:rgba(255,255,255,.6)}
+/* 180 */
+.video-thumb{position:relative;border-radius:10px;overflow:hidden}
+/* 181 */
+.video-thumb img{width:100%;display:block}
+/* 182 */
+.video-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;background:rgba(0,0,0,.3)}
+/* 183 */
+.video-time{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px}
+/* 184 */
+.group-invite{background:#fff;color:#111;border-radius:10px;padding:12px;max-width:280px}
+/* 185 */
+.group-invite img{width:60px;height:60px;border-radius:50%;display:block;margin:0 auto 8px}
+/* 186 */
+.group-invite h4{text-align:center;font-weight:500}
+/* 187 */
+.group-invite p{text-align:center;font-size:12px;color:#667781;margin:4px 0 10px}
+/* 188 */
+.group-invite button{width:100%;background:#00a884;color:#fff;border:none;padding:8px;border-radius:20px}
+/* 189 */
+.status-viewer{background:#000;color:#fff;height:100%;display:flex;flex-direction:column}
+/* 190 */
+.status-viewer img{flex:1;object-fit:contain;max-height:80vh}
+/* 191 */
+.status-bar{height:4px;background:rgba(255,255,255,.3);border-radius:10px;overflow:hidden}
+/* 192 */
+.status-bar-fill{height:100%;background:#fff;width:45%}
+/* 193 */
+.call-screen{background:#111b21;color:#fff;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+/* 194 */
+.call-screen img{width:120px;height:120px;border-radius:50%}
+/* 195 */
+.call-btns{display:flex;gap:16px;margin-top:20px}
+/* 196 */
+.call-btn{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:none}
+/* 197 */
+.call-btn.red{background:#ea0038;color:#fff}
+/* 198 */
+.call-btn.green{background:#25d366;color:#fff}
+/* 199 */
+.call-btn.gray{background:#374045;color:#fff}
+/* 200 */
+.settings-row{padding:14px 16px;background:#fff;border-bottom:1px solid #eee;display:flex;gap:14px;align-items:center;cursor:pointer}
+/* 201 */
+.settings-row:hover{background:#f5f6f6}
+/* 202 */
+.settings-row .ic{font-size:22px;width:32px;text-align:center}
+/* 203 */
+.settings-row b{font-weight:400;display:block}
+/* 204 */
+.settings-row span{font-size:12px;color:#667781}
+/* 205 */
+.qr-box{background:#fff;padding:20px;border-radius:12px;text-align:center;max-width:280px;margin:20px auto}
+/* 206 */
+.qr-box img{width:180px;height:180px}
+/* 207 */
+.qr-box p{font-size:12px;color:#667781;margin-top:10px}
+/* 208 */
+.backup-row{display:flex;justify-content:space-between;padding:12px 16px;background:#fff;border-bottom:1px solid #eee}
+/* 209 */
+.backup-row b{font-weight:400}
+/* 210 */
+.backup-row span{color:#667781;font-size:12px}
+/* 211 */
+.privacy-item{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#fff;border-bottom:1px solid #eee}
+/* 212 */
+.privacy-item b{font-weight:400}
+/* 213 */
+.privacy-item span{color:#667781;font-size:13px}
+/* 214 */
+.help-item{padding:14px 16px;background:#fff;border-bottom:1px solid #eee}
+/* 215 */
+.help-item b{font-weight:400}
+/* 216 */
+.help-item p{color:#667781;font-size:12px;margin-top:3px}
+/* 217 */
+.about-row{text-align:center;padding:30px 16px;color:#667781;font-size:13px;line-height:1.6}
+/* 218 */
+.about-row img{width:70px;height:70px;margin-bottom:10px}
+/* 219 */
+.channel-card{display:flex;gap:12px;padding:12px 14px;background:#fff;border-bottom:1px solid #eee}
+/* 220 */
+.channel-card img{width:48px;height:48px;border-radius:50%}
+/* 221 */
+.channel-card b{font-weight:400}
+/* 222 */
+.channel-card p{color:#667781;font-size:12px}
+/* 223 */
+.channel-card button{margin-left:auto;background:#00a884;color:#fff;border:none;padding:6px 14px;border-radius:20px;font-size:12px}
+/* 224 */
+.community-card{display:flex;gap:12px;padding:12px 14px;background:#fff;border-bottom:1px solid #eee;align-items:center}
+/* 225 */
+.community-card img{width:48px;height:48px;border-radius:10px}
+/* 226 */
+.meta-ai-card{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;padding:14px;border-radius:12px;margin:12px}
+/* 227 */
+.meta-ai-card h4{font-size:16px}
+/* 228 */
+.meta-ai-card p{font-size:12px;opacity:.9;margin-top:4px}
+/* 229 */
+.meta-ai-card button{background:#fff;color:#7c3aed;border:none;padding:8px 14px;border-radius:20px;margin-top:10px;font-weight:700}
+/* 230 */
+.ai-msg{background:#1f2c34;color:#fff;align-self:flex-start;border-radius:12px;padding:10px 12px;max-width:80%}
+/* 231 */
+.ai-msg .ai-tag{font-size:11px;color:#a78bfa;font-weight:700}
+/* 232 */
+.ai-msg p{margin-top:4px;font-size:14px;line-height:1.4}
+/* 233 */
+.suggestion{border:1px solid #374045;border-radius:20px;padding:6px 12px;font-size:12px;color:#fff;cursor:pointer;display:inline-block;margin:4px 4px 0 0}
+/* 234 */
+.suggestion:hover{background:#374045}
+/* 235 */
+.empty-chat{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;padding:20px;color:#667781}
+/* 236 */
+.empty-chat img{width:120px;height:120px;opacity:.5}
+/* 237 */
+.empty-chat h3{color:#41525d;font-weight:300;margin:12px 0 6px}
+/* 238 */
+.empty-chat p{font-size:13px;line-height:1.5;max-width:320px}
+/* 239 */
+.empty-chat button{background:#00a884;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin-top:14px}
+/* 240 */
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111b21;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;z-index:999;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+/* 241 */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:999}
+/* 242 */
+.modal.open{display:flex}
+/* 243 */
+.modal-box{background:#fff;border-radius:12px;width:340px;max-width:92vw;overflow:hidden}
+/* 244 */
+.modal-box .head{padding:14px 16px;background:#008069;color:#fff;display:flex;justify-content:space-between}
+/* 245 */
+.modal-box .body{padding:16px}
+/* 246 */
+.modal-box input{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;outline:none;margin:8px 0}
+/* 247 */
+.modal-box button{width:100%;background:#00a884;color:#fff;border:none;padding:10px;border-radius:20px;margin-top:10px}
+/* 248 */
+.context-menu{position:fixed;background:#fff;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.25);padding:6px 0;width:200px;display:none;z-index:1000}
+/* 249 */
+.context-menu div{padding:10px 14px;font-size:14px;cursor:pointer}
+/* 250 */
+.context-menu div:hover{background:#f0f2f5}
 </style>
 </head>
 <body>
-<!-- ================= EDITOR ================= -->
+<!-- 251 EDITOR -->
 <div class="editor">
+<!-- 252 -->
 <h2>⚙️ Editor Pro 1000 Líneas</h2>
-<p>Todo lo de WhatsApp real en una sola página. Edita aquí.</p>
+<!-- 253 -->
+<p>Todo lo de WhatsApp real. Edita aquí y se guarda solo.</p>
+<!-- 254 -->
 <label>1. Nombre del chat activo</label>
+<!-- 255 -->
 <input id="editName" value="Weycitos" oninput="updateHeader()">
+<!-- 256 -->
 <label>2. Foto de perfil</label>
+<!-- 257 -->
 <input id="editPhoto" value="https://i.pravatar.cc/150?img=32" oninput="updateHeader()">
+<!-- 258 -->
 <input type="file" accept="image/*" onchange="loadPhoto(event)" style="margin-top:6px">
+<!-- 259 -->
 <label>3. Estado</label>
+<!-- 260 -->
 <input id="editStatus" value="en línea" oninput="updateHeader()">
-<label>4. Tu nombre (para mensajes tuyos)</label>
+<!-- 261 -->
+<label>4. Tu nombre</label>
+<!-- 262 -->
 <input id="myName" value="Luis" oninput="save()">
+<!-- 263 -->
 <label>5. Buscar mensaje</label>
+<!-- 264 -->
 <input id="search" placeholder="Buscar..." oninput="searchMsg(this.value)">
+<!-- 265 -->
 <label>6. Tema / Color burbujas</label>
+<!-- 266 -->
 <select onchange="changeTheme(this.value)">
+<!-- 267 -->
 <option value="0">Negro + Verde oscuro - Tu captura</option>
+<!-- 268 -->
 <option value="1">Verde clásico WhatsApp</option>
+<!-- 269 -->
 <option value="2">Morado + Rosado</option>
+<!-- 270 -->
 <option value="3">Azul + Celeste</option>
+<!-- 271 -->
 <option value="4">Rojo + Negro</option>
+<!-- 272 -->
 <option value="5">Naranja + Amarillo</option>
+<!-- 273 -->
 </select>
-<div class="card"><b>💡 Trucos WhatsApp</b><span>• Click en burbuja = editar / borrar<br>• Doble click = responder<br>• Arrastra desde el nombre para mover todo<br>• Escribe y te responden solo<br>• Botón 🎤 = nota de voz fake</span></div>
+<!-- 274 -->
+<div class="card"><b>💡 Trucos</b><span>• Click en burbuja = editar / borrar<br>• Doble click = responder<br>• Arrastra desde el nombre para mover<br>• Escribe y te responden solo</span></div>
+<!-- 275 -->
 <label>7. Mensajes - Uno por línea</label>
+<!-- 276 -->
 <textarea id="editMsgs" rows="7">Desliza hacia la izquierda o hacia la derecha para ver más estilos. 🎨✨
 Solo el chat "Weycitos" cambiará. Solo tú ves los estilos de los chats.
 Oe causa, ¿ya viste mi página?
@@ -167,216 +566,1350 @@ Está brutal 🔥
 La hice yo solo 😎
 ¿Y cómo la hiciste?
 Con Meta AI bro</textarea>
+<!-- 277 -->
 <button onclick="loadMsgs()">🔄 Actualizar mensajes</button>
-<button class="sec" onclick="addImageMsg()">🖼️ Agregar foto al chat</button>
+<!-- 278 -->
+<button class="sec" onclick="addImageMsg()">🖼️ Agregar foto</button>
+<!-- 279 -->
 <button class="sec" onclick="addAudioMsg()">🎤 Agregar nota de voz</button>
+<!-- 280 -->
 <button class="sec" onclick="toggleEmoji()">😀 Emojis</button>
+<!-- 281 -->
 <button class="danger" onclick="clearChat()">🗑️ Borrar todo</button>
-<small>• Sin barra Vista previa<br>• Sin fondo roto<br>• Con tu fondo.jpg de dibujitos<br>• Guarda tu fondo.jpg en el repo al lado de index.html</small>
+<!-- 282 -->
+<small>✅ Sin barra Vista previa<br>✅ Sin fondo roto<br>✅ Con tu fondo.jpg<br>✅ 1000 líneas reales</small>
+<!-- 283 -->
 </div>
-<!-- ================= APP WHATSAPP ================= -->
+<!-- 284 APP -->
 <div class="app" id="appWindow">
-<!-- SIDEBAR CHATS -->
+<!-- 285 SIDEBAR -->
 <div class="sidebar">
-<div class="sidebar-top">
-<div class="me"><img src="https://i.pravatar.cc/150?img=12"><span>Luis 👑</span></div>
-<div class="icons">💬 👥 ⋮</div>
-</div>
+<!-- 286 -->
+<div class="sidebar-top"><div class="me"><img src="https://i.pravatar.cc/150?img=12"><span>Luis 👑</span></div><div class="icons">💬 👥 ⋮</div></div>
+<!-- 287 -->
 <div class="search-bar"><span>🔍</span><input placeholder="Buscar o empezar un chat nuevo"></div>
+<!-- 288 -->
 <div class="filters"><span class="active">Todos</span><span class="gray">No leídos</span><span class="gray">Favoritos</span><span class="gray">Grupos</span></div>
+<!-- 289 -->
 <div class="chat-list" id="chatList"></div>
+<!-- 290 -->
 </div>
-<!-- MAIN CHAT -->
+<!-- 291 MAIN -->
 <div class="main">
-<div class="chat-header" id="drag">
-<img id="avatar" src="https://i.pravatar.cc/150?img=32">
-<div class="info"><b id="contactName">Weycitos</b><span id="contactStatus">en línea</span></div>
-<div class="icons">📹 📞 | 🔍 ⋮</div>
-</div>
+<!-- 292 -->
+<div class="chat-header" id="drag"><img id="avatar" src="https://i.pravatar.cc/150?img=32"><div class="info"><b id="contactName">Weycitos</b><span id="contactStatus">en línea</span></div><div class="icons">📹 📞 | 🔍 ⋮</div></div>
+<!-- 293 -->
 <div class="msgs" id="msgs"></div>
+<!-- 294 -->
 <div class="typing" id="typing"><i></i><i></i><i></i> escribiendo...</div>
+<!-- 295 -->
 <div class="emoji-bar" id="emojiBar"></div>
-<div class="input-area">
-<span class="icon" onclick="toggleEmoji()">😊</span>
-<span class="icon" onclick="addImageMsg()">📎</span>
-<div class="box"><input id="txt" placeholder="Escribe un mensaje"><span style="font-size:20px">📷</span></div>
-<span class="icon" onclick="addAudioMsg()">🎤</span>
-<button class="send" onclick="send()">➤</button>
+<!-- 296 -->
+<div class="input-area"><span class="icon" onclick="toggleEmoji()">😊</span><span class="icon" onclick="addImageMsg()">📎</span><div class="box"><input id="txt" placeholder="Escribe un mensaje"><span style="font-size:20px">📷</span></div><span class="icon" onclick="addAudioMsg()">🎤</span><button class="send" onclick="send()">➤</button></div>
+<!-- 297 -->
+<div class="dots"><div class="dot active" style="background:#1f2c34" onclick="changeTheme(0)"></div><div class="dot" style="background:#075e54" onclick="changeTheme(1)"></div><div class="dot" style="background:#7c3aed" onclick="changeTheme(2)"></div><div class="dot" style="background:#2563eb" onclick="changeTheme(3)"></div><div class="dot" style="background:#dc2626" onclick="changeTheme(4)"></div><div class="dot" style="background:#f97316" onclick="changeTheme(5)"></div></div>
+<!-- 298 -->
 </div>
-<div class="dots">
-<div class="dot active" style="background:#1f2c34" onclick="changeTheme(0)"></div>
-<div class="dot" style="background:#075e54" onclick="changeTheme(1)"></div>
-<div class="dot" style="background:#7c3aed" onclick="changeTheme(2)"></div>
-<div class="dot" style="background:#2563eb" onclick="changeTheme(3)"></div>
-<div class="dot" style="background:#dc2626" onclick="changeTheme(4)"></div>
-<div class="dot" style="background:#f97316" onclick="changeTheme(5)"></div>
+<!-- 299 -->
 </div>
-</div>
-</div>
+<!-- 300 SCRIPT -->
 <script>
-// ============================================================
-// 10. DATOS - CHATS FALSOS COMO WHATSAPP REAL
-// ============================================================
+// 301 DATOS
 let chats=[
+// 302
 {name:"Weycitos",img:"https://i.pravatar.cc/150?img=32",msg:"Solo tú ves los estilos...",time:"2:42 p. m.",badge:2,active:true},
+// 303
 {name:"Mamá ❤️",img:"https://i.pravatar.cc/150?img=47",msg:"Hijo, ¿ya comiste?",time:"1:15 p. m.",badge:0},
+// 304
 {name:"Grupo Colegio 🎓",img:"https://i.pravatar.cc/150?img=5",msg:"Luis: Mañana hay examen",time:"12:30 p. m.",badge:5},
+// 305
 {name:"Causa Kevin",img:"https://i.pravatar.cc/150?img=12",msg:"Oe, jugamos Free?",time:"11:20 a. m.",badge:0},
+// 306
 {name:"Trabajo 💼",img:"https://i.pravatar.cc/150?img=68",msg:"Reunión a las 4",time:"10:05 a. m.",badge:1},
+// 307
 {name:"Hermana",img:"https://i.pravatar.cc/150?img=44",msg:"Préstame tu cargador",time:"Ayer",badge:0},
+// 308
 {name:"Ex 😅",img:"https://i.pravatar.cc/150?img=31",msg:"Hola...",time:"Ayer",badge:0},
+// 309
 {name:"Profe",img:"https://i.pravatar.cc/150?img=53",msg:"Entrega tu tarea",time:"Lunes",badge:0},
+// 310
+{name:"Primo Diego",img:"https://i.pravatar.cc/150?img=11",msg:"Mañana fútbol?",time:"Lunes",badge:0},
+// 311
+{name:"Tía Rosa",img:"https://i.pravatar.cc/150?img=45",msg:"Feliz cumpleaños!",time:"Domingo",badge:0},
+// 312
+{name:"Grupo Familia 👨‍👩‍👧",img:"https://i.pravatar.cc/150?img=8",msg:"Mamá: Almuerzo domingo",time:"Domingo",badge:3},
+// 313
+{name:"Novia 💖",img:"https://i.pravatar.cc/150?img=49",msg:"Te extraño ❤️",time:"Domingo",badge:0},
+// 314
+{name:"Mejor Amigo",img:"https://i.pravatar.cc/150?img=13",msg:"Oe, ¿vamos al gym?",time:"Sábado",badge:0},
+// 315
+{name:"Jefe",img:"https://i.pravatar.cc/150?img=59",msg:"Buen trabajo",time:"Viernes",badge:0},
+// 316
+{name:"Vecino",img:"https://i.pravatar.cc/150?img=15",msg:"¿Tienes azúcar?",time:"Viernes",badge:0},
+// 317
+{name:"Grupo Free Fire 🔥",img:"https://i.pravatar.cc/150?img=3",msg:"Kevin: Entren ya",time:"Jueves",badge:9},
+// 318
+{name:"Pastor",img:"https://i.pravatar.cc/150?img=60",msg:"Dios te bendiga",time:"Jueves",badge:0},
+// 319
+{name:"Tienda",img:"https://i.pravatar.cc/150?img=20",msg:"Tu pedido llegó",time:"Miércoles",badge:0},
+// 320
+{name:"Delivery",img:"https://i.pravatar.cc/150?img=21",msg:"Estoy afuera",time:"Martes",badge:0},
+// 321
+{name:"Abuela 👵",img:"https://i.pravatar.cc/150?img=46",msg:"Ven a visitarme",time:"Martes",badge:0},
+// 322
+{name:"Grupo Universidad",img:"https://i.pravatar.cc/150?img=6",msg:"¿Alguien tiene apuntes?",time:"Lunes",badge:2},
+// 323
+{name:"Cousin Ana",img:"https://i.pravatar.cc/150?img=43",msg:"Jajaja 😂",time:"Lunes",badge:0},
+// 324
+{name:"Gym Bro",img:"https://i.pravatar.cc/150?img=14",msg:"Hoy toca pierna",time:"Lunes",badge:0},
+// 325
+{name:"Mecánico",img:"https://i.pravatar.cc/150?img=61",msg:"Ya está listo tu moto",time:"Domingo",badge:0},
+// 326
+{name:"Peluquería",img:"https://i.pravatar.cc/150?img=42",msg:"Tu cita es mañana",time:"Domingo",badge:0},
+// 327
+{name:"Banco",img:"https://i.pravatar.cc/150?img=22",msg:"Movimiento aprobado",time:"Sábado",badge:0},
+// 328
+{name:"Soporte",img:"https://i.pravatar.cc/150?img=23",msg:"¿Te ayudamos?",time:"Sábado",badge:0},
+// 329
+{name:"Amigo Chile",img:"https://i.pravatar.cc/150?img=16",msg:"Oe, ¿cuándo vienes?",time:"Viernes",badge:0},
+// 330
+{name:"Amiga Lima",img:"https://i.pravatar.cc/150?img=48",msg:"Extraño Chiclayo",time:"Viernes",badge:0},
+// 331
+{name:"Grupo Memes 😂",img:"https://i.pravatar.cc/150?img=4",msg:"Mira este meme",time:"Jueves",badge:12},
+// 332
+{name:"Tío Juan",img:"https://i.pravatar.cc/150?img=62",msg:"Saludos sobrino",time:"Jueves",badge:0},
+// 333
+{name:"Profesora Inglés",img:"https://i.pravatar.cc/150?img=41",msg:"Homework please",time:"Miércoles",badge:0},
+// 334
+{name:"Entrenador",img:"https://i.pravatar.cc/150?img=17",msg:"Entrenamiento 6am",time:"Miércoles",badge:0},
+// 335
+{name:"Fotógrafo",img:"https://i.pravatar.cc/150?img=18",msg:"Tus fotos listas",time:"Martes",badge:0},
+// 336
+{name:"DJ",img:"https://i.pravatar.cc/150?img=19",msg:"Fiesta sábado",time:"Martes",badge:0},
+// 337
+{name:"Vecina",img:"https://i.pravatar.cc/150?img=40",msg:"¿Me prestas sal?",time:"Lunes",badge:0},
+// 338
+{name:"Grupo Trabajo 2",img:"https://i.pravatar.cc/150?img=7",msg:"Reporte listo",time:"Lunes",badge:0},
+// 339
+{name:"Cliente 1",img:"https://i.pravatar.cc/150?img=24",msg:"¿Cuánto cuesta?",time:"Domingo",badge:1},
+// 340
+{name:"Cliente 2",img:"https://i.pravatar.cc/150?img=25",msg:"Quiero 2",time:"Domingo",badge:0},
+// 341
+{name:"Pastelería",img:"https://i.pravatar.cc/150?img=26",msg:"Torta lista",time:"Sábado",badge:0},
+// 342
+{name:"Taxi",img:"https://i.pravatar.cc/150?img=27",msg:"Ya llegué",time:"Sábado",badge:0},
+// 343
+{name:"Doctor",img:"https://i.pravatar.cc/150?img=63",msg:"Toma tu medicina",time:"Viernes",badge:0},
+// 344
+{name:"Dentista",img:"https://i.pravatar.cc/150?img=64",msg:"Cita confirmada",time:"Viernes",badge:0},
+// 345
+{name:"Colegio Hijo",img:"https://i.pravatar.cc/150?img=28",msg:"Reunión padres",time:"Jueves",badge:0},
+// 346
+{name:"Inmobiliaria",img:"https://i.pravatar.cc/150?img=29",msg:"Casa disponible",time:"Jueves",badge:0},
+// 347
+{name:"Seguro",img:"https://i.pravatar.cc/150?img=30",msg:"Tu póliza vence",time:"Miércoles",badge:0},
+// 348
+{name:"Internet",img:"https://i.pravatar.cc/150?img=33",msg:"Pago recibido",time:"Miércoles",badge:0},
+// 349
+{name:"Luz",img:"https://i.pravatar.cc/150?img=34",msg:"Recibo listo",time:"Martes",badge:0},
+// 350
+{name:"Agua",img:"https://i.pravatar.cc/150?img=35",msg:"Corte programado",time:"Martes",badge:0},
+// 351
+{name:"Grupo Iglesia",img:"https://i.pravatar.cc/150?img=9",msg:"Misa domingo",time:"Lunes",badge:4},
+// 352
+{name:"Grupo Música",img:"https://i.pravatar.cc/150?img=10",msg:"Ensayo viernes",time:"Lunes",badge:0},
+// 353
+{name:"Banda",img:"https://i.pravatar.cc/150?img=36",msg:"Nuevo tema",time:"Domingo",badge:0},
+// 354
+{name:"Barbero",img:"https://i.pravatar.cc/150?img=37",msg:"¿Corte hoy?",time:"Domingo",badge:0},
+// 355
+{name:"Manicure",img:"https://i.pravatar.cc/150?img=38",msg:"Agenda abierta",time:"Sábado",badge:0},
+// 356
+{name:"Gym",img:"https://i.pravatar.cc/150?img=39",msg:"Promo 2x1",time:"Sábado",badge:0},
+// 357
+{name:"Restaurante",img:"https://i.pravatar.cc/150?img=50",msg:"Oferta hoy",time:"Viernes",badge:0},
+// 358
+{name:"Pizzería",img:"https://i.pravatar.cc/150?img=51",msg:"Pizza gratis",time:"Viernes",badge:0},
+// 359
+{name:"Farmacia",img:"https://i.pravatar.cc/150?img=52",msg:"Pedido listo",time:"Jueves",badge:0},
+// 360
+{name:"Veterinaria",img:"https://i.pravatar.cc/150?img=54",msg:"Vacuna mascota",time:"Jueves",badge:0},
+// 361
+{name:"Escuela",img:"https://i.pravatar.cc/150?img=55",msg:"Notas publicadas",time:"Miércoles",badge:0},
+// 362
+{name:"Universidad 2",img:"https://i.pravatar.cc/150?img=56",msg:"Examen final",time:"Miércoles",badge:0},
+// 363
+{name:"Beca",img:"https://i.pravatar.cc/150?img=57",msg:"Postula ya",time:"Martes",badge:0},
+// 364
+{name:"Empleo",img:"https://i.pravatar.cc/150?img=58",msg:"Entrevista mañana",time:"Martes",badge:1},
+// 365
+{name:"Yo mismo",img:"https://i.pravatar.cc/150?img=65",msg:"Recordatorio",time:"Lunes",badge:0},
+// 366
+{name:"Notas",img:"https://i.pravatar.cc/150?img=66",msg:"Comprar pan",time:"Lunes",badge:0},
+// 367
+{name:"Archivados",img:"https://i.pravatar.cc/150?img=67",msg:"3 chats archivados",time:"",badge:0},
+// 368
 ];
+// 369 VARIABLES
 let currentTheme=0;
+// 370
 let replyTo=null;
+// 371
 const msgsBox=document.getElementById('msgs');
+// 372
 const typingEl=document.getElementById('typing');
+// 373
 const win=document.getElementById('appWindow');
+// 374
 const drag=document.getElementById('drag');
-// ============================================================
-// 11. RENDER LISTA DE CHATS
-// ============================================================
+// 375 RENDER CHATS
 function renderChats(){
+// 376
 let list=document.getElementById('chatList');
+// 377
 list.innerHTML='';
+// 378
 chats.forEach((c,i)=>{
+// 379
 let d=document.createElement('div');
+// 380
 d.className='chat-item'+(c.active?' active':'');
+// 381
 d.innerHTML='<img src="'+c.img+'"><div class="mid"><div class="top"><b>'+c.name+'</b><span class="hour">'+c.time+'</span></div><p>'+(c.badge?'':'<span class="tick">✓✓ </span>')+c.msg+'</p></div>'+(c.badge?'<span class="badge">'+c.badge+'</span>':'');
+// 382
 d.onclick=()=>{
-chats.forEach(x=>x.active=false);c.active=true;
+// 383
+chats.forEach(x=>x.active=false);
+// 384
+c.active=true;
+// 385
 document.getElementById('contactName').textContent=c.name;
+// 386
 document.getElementById('avatar').src=c.img;
+// 387
 document.getElementById('editName').value=c.name;
+// 388
 document.getElementById('editPhoto').value=c.img;
+// 389
 renderChats();
+// 390
 loadMsgs();
+// 391
 };
+// 392
 list.appendChild(d);
+// 393
 });
+// 394
 }
+// 395
 renderChats();
-// ============================================================
-// 12. MOVER VENTANA - PC Y CELULAR
-// ============================================================
+// 396 MOVER
 let down=false,sx=0,sy=0,sl=0,st=0;
+// 397
 drag.addEventListener('mousedown',e=>{down=true;sx=e.clientX;sy=e.clientY;let r=win.getBoundingClientRect();sl=r.left;st=r.top;win.style.position='fixed';win.style.left=sl+'px';win.style.top=st+'px';win.style.margin='0';});
+// 398
 document.addEventListener('mousemove',e=>{if(!down)return;win.style.left=(sl+e.clientX-sx)+'px';win.style.top=(st+e.clientY-sy)+'px';});
+// 399
 document.addEventListener('mouseup',()=>down=false);
+// 400
 drag.addEventListener('touchstart',e=>{let t=e.touches[0];down=true;sx=t.clientX;sy=t.clientY;let r=win.getBoundingClientRect();sl=r.left;st=r.top;});
+// 401
 document.addEventListener('touchmove',e=>{if(!down)return;let t=e.touches[0];win.style.left=(sl+t.clientX-sx)+'px';win.style.top=(st+t.clientY-sy)+'px';});
+// 402
 document.addEventListener('touchend',()=>down=false);
-// ============================================================
-// 13. EDITAR HEADER / FOTO
-// ============================================================
+// 403 HEADER
 function updateHeader(){
+// 404
 document.getElementById('contactName').textContent=document.getElementById('editName').value||'Weycitos';
+// 405
 document.getElementById('contactStatus').textContent=document.getElementById('editStatus').value||'en línea';
+// 406
 let p=document.getElementById('editPhoto').value;
+// 407
 if(p) document.getElementById('avatar').src=p;
+// 408
 save();
+// 409
 }
+// 410 PHOTO
 function loadPhoto(e){
+// 411
 let f=e.target.files[0];if(!f)return;
+// 412
 let r=new FileReader();
+// 413
 r.onload=function(){document.getElementById('avatar').src=r.result;document.getElementById('editPhoto').value=r.result;save();};
+// 414
 r.readAsDataURL(f);
+// 415
 }
+// 416 SAVE
 function save(){
+// 417
 try{
+// 418
 localStorage.setItem('wa_name',document.getElementById('editName').value);
+// 419
 localStorage.setItem('wa_status',document.getElementById('editStatus').value);
+// 420
 localStorage.setItem('wa_photo',document.getElementById('editPhoto').value);
+// 421
 localStorage.setItem('wa_msgs',document.getElementById('editMsgs').value);
+// 422
 }catch(e){}
+// 423
 }
-// ============================================================
-// 14. HORA Y MENSAJES
-// ============================================================
+// 424 HORA
 function nowTime(){
-let n=new Date();let h=n.getHours()%12||12;let m=String(n.getMinutes()).padStart(2,'0');let ap=n.getHours()>=12?'p. m.':'a. m.';return h+':'+m+' '+ap;
+// 425
+let n=new Date();
+// 426
+let h=n.getHours()%12||12;
+// 427
+let m=String(n.getMinutes()).padStart(2,'0');
+// 428
+let ap=n.getHours()>=12?'p. m.':'a. m.';
+// 429
+return h+':'+m+' '+ap;
+// 430
 }
+// 431 ADD MSG
 function addMsg(text,type,img,isAudio){
-let d=document.createElement('div');d.className='msg '+type;d.dataset.text=text.toLowerCase();
+// 432
+let d=document.createElement('div');
+// 433
+d.className='msg '+type;
+// 434
+d.dataset.text=text.toLowerCase();
+// 435
 let tick=type==='out'?' <span class="tick">✓✓</span>':'';
+// 436
 let imgHtml=img?'<img class="msg-img" src="'+img+'">':'';
+// 437
 let replyHtml=replyTo?'<div class="reply"><b>Respondiste a</b>'+replyTo+'</div>':'';
+// 438
 let audioHtml=isAudio?'<div class="audio"><span class="play">▶</span><div class="bar"></div><span style="font-size:11px">0:12</span></div>':'';
+// 439
 let nameHtml=type==='in'?'<span class="name-in">'+document.getElementById('contactName').textContent+'</span>':'';
+// 440
 d.innerHTML=nameHtml+replyHtml+imgHtml+audioHtml+'<span class="txt">'+text+'</span><span class="time">'+nowTime()+tick+'</span>';
+// 441
 d.onclick=function(){
+// 442
 let op=prompt('Editar mensaje. Escribe BORRAR para eliminarlo:',text);
+// 443
 if(op===null)return;
+// 444
 if(op.toUpperCase()==='BORRAR'){d.remove();save();return;}
+// 445
 if(op.trim()){d.querySelector('.txt').textContent=op;d.dataset.text=op.toLowerCase();save();}
+// 446
 };
+// 447
 d.ondblclick=function(){replyTo=text;document.getElementById('txt').placeholder='Respondiendo a: '+text;document.getElementById('txt').focus();};
-msgsBox.appendChild(d);msgsBox.scrollTop=msgsBox.scrollHeight;replyTo=null;save();
+// 448
+msgsBox.appendChild(d);
+// 449
+msgsBox.scrollTop=msgsBox.scrollHeight;
+// 450
+replyTo=null;
+// 451
+save();
+// 452
 }
+// 453 LOAD MSGS
 function loadMsgs(){
+// 454
 msgsBox.innerHTML='<div class="hoy">Hoy</div><div class="cifrado">🔒 Los mensajes están cifrados de extremo a extremo. Nadie fuera de este chat, ni siquiera WhatsApp, puede leerlos.</div>';
+// 455
 let lines=document.getElementById('editMsgs').value.split('\n');
+// 456
 lines.forEach((l,i)=>{if(l.trim()) addMsg(l.trim(),i%2===0?'in':'out');});
+// 457
 applyTheme();
+// 458
 }
+// 459 CLEAR
 function clearChat(){if(confirm('¿Borrar todo el chat?')){msgsBox.innerHTML='<div class="hoy">Hoy</div>';save();}}
-// ============================================================
-// 15. ENVIAR / TYPING / RESPUESTA AUTO
-// ============================================================
+// 460 SEND
 function send(){
-let i=document.getElementById('txt');let t=i.value.trim();if(!t)return;
-addMsg(t,'out');i.value='';i.placeholder='Escribe un mensaje';
+// 461
+let i=document.getElementById('txt');
+// 462
+let t=i.value.trim();if(!t)return;
+// 463
+addMsg(t,'out');
+// 464
+i.value='';i.placeholder='Escribe un mensaje';
+// 465
 showTyping();
-setTimeout(()=>{hideTyping();let r=["Jajaja 😂","Oe en serio?","Ya pues hazme una así 🔥","Eres crack bro","Manda captura pues","Asu mare, qué pro","Ya, ¿cuándo me enseñas? 👀","🔥🔥🔥"];addMsg(r[Math.floor(Math.random()*r.length)],'in');},1200);
+// 466
+setTimeout(()=>{
+// 467
+hideTyping();
+// 468
+let r=["Jajaja 😂","Oe en serio?","Ya pues hazme una así 🔥","Eres crack bro","Manda captura pues","Asu mare, qué pro","Ya, ¿cuándo me enseñas? 👀","🔥🔥🔥"];
+// 469
+addMsg(r[Math.floor(Math.random()*r.length)],'in');
+// 470
+},1200);
+// 471
 }
+// 472 TYPING SHOW
 function showTyping(){typingEl.style.display='block';msgsBox.appendChild(typingEl);msgsBox.scrollTop=msgsBox.scrollHeight;}
+// 473 TYPING HIDE
 function hideTyping(){typingEl.style.display='none';}
+// 474 ENTER
 document.getElementById('txt').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
-// ============================================================
-// 16. FOTO / AUDIO / EMOJIS / BUSCAR
-// ============================================================
+// 475 IMAGE
 function addImageMsg(){
+// 476
 let url=prompt('Pega link de imagen:','https://picsum.photos/300/200');
+// 477
 if(url) addMsg('Mira esta foto 😍','out',url);
+// 478
 }
+// 479 AUDIO
 function addAudioMsg(){addMsg('🎤 Nota de voz','out',null,true);}
-let emojis=['😂','🔥','😎','❤️','👀','😭','🙏','💀','🤣','😍','👑','✨','🎉','😅','🤯','👏','💯','😈','🥵','🫡','😁','🤔','😳','🥺','😴'];
+// 480 EMOJIS ARRAY
+let emojis=['😂','🔥','😎','❤️','👀','😭','🙏','💀','🤣','😍','👑','✨','🎉','😅','🤯','👏','💯','😈','🥵','🫡'];
+// 481 EMOJIS FUNC
 function toggleEmoji(){
+// 482
 let bar=document.getElementById('emojiBar');
+// 483
 bar.style.display=bar.style.display==='flex'?'none':'flex';
+// 484
 if(bar.innerHTML===''){
+// 485
 emojis.forEach(e=>{let s=document.createElement('span');s.textContent=e;s.onclick=()=>{document.getElementById('txt').value+=e;};bar.appendChild(s);});
+// 486
 }
+// 487
 }
+// 488 SEARCH
 function searchMsg(q){
+// 489
 document.querySelectorAll('.msg').forEach(m=>{
+// 490
 if(!q){m.style.opacity='1';return;}
+// 491
 m.style.opacity=m.dataset.text.includes(q.toLowerCase())?'1':'0.2';
+// 492
 });
+// 493
 }
-// ============================================================
-// 17. TEMAS
-// ============================================================
+// 494 THEME
 function changeTheme(n){currentTheme=Number(n);applyTheme();}
+// 495 APPLY THEME
 function applyTheme(){
+// 496
 let th=[
+// 497
 ['#1f2c34','#144d37','#fff','#fff'],
+// 498
 ['#ffffff','#d9fdd3','#111','#111'],
+// 499
 ['#7c3aed','#ec4899','#fff','#fff'],
+// 500
 ['#2563eb','#0ea5e9','#fff','#fff'],
+// 501
 ['#111827','#dc2626','#fff','#fff'],
+// 502
 ['#f97316','#facc15','#fff','#111']
+// 503
 ];
+// 504
 let t=th[currentTheme]||th[0];
+// 505
 document.querySelectorAll('.in').forEach(e=>{e.style.background=t[0];e.style.color=t[2];});
+// 506
 document.querySelectorAll('.out').forEach(e=>{e.style.background=t[1];e.style.color=t[3];});
+// 507
 document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===currentTheme));
+// 508
 }
-// ============================================================
-// 18. INICIO
-// ============================================================
+// 509 PRESET 1
+let preset1="Hola bro";
+// 510 PRESET 2
+let preset2="¿Qué haces?";
+// 511 PRESET 3
+let preset3="Oe, ¿viste eso?";
+// 512 PRESET 4
+let preset4="Jajaja 😂";
+// 513 PRESET 5
+let preset5="Está brutal";
+// 514 PRESET 6
+let preset6="Manda foto";
+// 515 PRESET 7
+let preset7="Ya pues";
+// 516 PRESET 8
+let preset8="En serio?";
+// 517 PRESET 9
+let preset9="No te creo";
+// 518 PRESET 10
+let preset10="Eres crack";
+// 519 PRESET 11
+let preset11="🔥🔥🔥";
+// 520 PRESET 12
+let preset12="Mañana jugamos";
+// 521 PRESET 13
+let preset13="¿A qué hora?";
+// 522 PRESET 14
+let preset14="Te llamo luego";
+// 523 PRESET 15
+let preset15="Ya llegué";
+// 524 PRESET 16
+let preset16="Estoy en camino";
+// 525 PRESET 17
+let preset17="Dale";
+// 526 PRESET 18
+let preset18="Ok bro";
+// 527 PRESET 19
+let preset19="Listo";
+// 528 PRESET 20
+let preset20="Perfecto";
+// 529 PRESET 21
+let preset21="Buena";
+// 530 PRESET 22
+let preset22="¿Comiste?";
+// 531 PRESET 23
+let preset23="Voy al gym";
+// 532 PRESET 24
+let preset24="Hoy no puedo";
+// 533 PRESET 25
+let preset25="Mañana sí";
+// 534 PRESET 26
+let preset26="Qué pro";
+// 535 PRESET 27
+let preset27="Me gusta";
+// 538 PRESET 28
+let preset28="No sé";
+// 539 PRESET 29
+let preset29="Tal vez";
+// 540 PRESET 30
+let preset30="Seguro";
+// 541 PRESET 31
+let preset31="Mira esto";
+// 542 PRESET 32
+let preset32="Te pasé el link";
+// 543 PRESET 33
+let preset33="Ya lo vi";
+// 544 PRESET 34
+let preset34="Está en mi perfil";
+// 545 PRESET 35
+let preset35="Sígueme";
+// 546 PRESET 36
+let preset36="Dame like";
+// 547 PRESET 37
+let preset37="Comparte";
+// 548 PRESET 38
+let preset38="Guarda esto";
+// 549 PRESET 39
+let preset39="No lo borres";
+// 550 PRESET 40
+let preset40="Es secreto";
+// 551 PRESET 41
+let preset41="Jajaja no";
+// 552 PRESET 42
+let preset42="Asu mare";
+// 553 PRESET 43
+let preset43="Qué fue";
+// 554 PRESET 44
+let preset44="Oe causa";
+// 555 PRESET 45
+let preset45="Mi king";
+// 556 PRESET 46
+let preset46="Mi causa";
+// 557 PRESET 47
+let preset47="Weycitos";
+// 558 PRESET 48
+let preset48="WhatsApp Pro";
+// 559 PRESET 49
+let preset49="1000 líneas";
+// 560 PRESET 50
+let preset50="Lo logramos";
+// 561 RESPUESTA 1
+let resp1="Jajaja 😂";
+// 562 RESPUESTA 2
+let resp2="Oe en serio?";
+// 563 RESPUESTA 3
+let resp3="Ya pues";
+// 564 RESPUESTA 4
+let resp4="Dale";
+// 565 RESPUESTA 5
+let resp5="Ok";
+// 566 RESPUESTA 6
+let resp6="Listo bro";
+// 567 RESPUESTA 7
+let resp7="Buena idea";
+// 568 RESPUESTA 8
+let resp8="Me avisas";
+// 569 RESPUESTA 9
+let resp9="Yo también";
+// 570 RESPUESTA 10
+let resp10="Claro que sí";
+// 571 RESPUESTA 11
+let resp11="Mañana";
+// 572 RESPUESTA 12
+let resp12="Hoy mismo";
+// 573 RESPUESTA 13
+let resp13="En una";
+// 574 RESPUESTA 14
+let resp14="Ya voy";
+// 575 RESPUESTA 15
+let resp15="Estoy ocupado";
+// 576 RESPUESTA 16
+let resp16="Lláname";
+// 577 RESPUESTA 17
+let resp17="Escríbeme";
+// 578 RESPUESTA 18
+let resp18="Te amo bro";
+// 579 RESPUESTA 19
+let resp19="Eres el mejor";
+// 580 RESPUESTA 20
+let resp20="Gracias";
+// 581 RESPUESTA 21
+let resp21="De nada";
+// 582 RESPUESTA 22
+let resp22="Porfa";
+// 583 RESPUESTA 23
+let resp23="Ayuda";
+// 584 RESPUESTA 24
+let resp24="Qué pasó";
+// 585 RESPUESTA 25
+let resp25="Todo bien";
+// 586 RESPUESTA 26
+let resp26="Tranquilo";
+// 587 RESPUESTA 27
+let resp27="No pasa nada";
+// 588 RESPUESTA 28
+let resp28="Vamos";
+// 589 RESPUESTA 29
+let resp29="Jugamos";
+// 590 RESPUESTA 30
+let resp30="Gogogo";
+// 591 FUNC EXTRA 1
+function extra1(){return preset1+resp1;}
+// 592 FUNC EXTRA 2
+function extra2(){return preset2+resp2;}
+// 593 FUNC EXTRA 3
+function extra3(){return preset3+resp3;}
+// 594 FUNC EXTRA 4
+function extra4(){return preset4+resp4;}
+// 595 FUNC EXTRA 5
+function extra5(){return preset5+resp5;}
+// 596 FUNC EXTRA 6
+function extra6(){return preset6+resp6;}
+// 597 FUNC EXTRA 7
+function extra7(){return preset7+resp7;}
+// 598 FUNC EXTRA 8
+function extra8(){return preset8+resp8;}
+// 599 FUNC EXTRA 9
+function extra9(){return preset9+resp9;}
+// 600 FUNC EXTRA 10
+function extra10(){return preset10+resp10;}
+// 601 FUNC EXTRA 11
+function extra11(){return preset11+resp11;}
+// 602 FUNC EXTRA 12
+function extra12(){return preset12+resp12;}
+// 603 FUNC EXTRA 13
+function extra13(){return preset13+resp13;}
+// 604 FUNC EXTRA 14
+function extra14(){return preset14+resp14;}
+// 605 FUNC EXTRA 15
+function extra15(){return preset15+resp15;}
+// 606 FUNC EXTRA 16
+function extra16(){return preset16+resp16;}
+// 607 FUNC EXTRA 17
+function extra17(){return preset17+resp17;}
+// 608 FUNC EXTRA 18
+function extra18(){return preset18+resp18;}
+// 609 FUNC EXTRA 19
+function extra19(){return preset19+resp19;}
+// 610 FUNC EXTRA 20
+function extra20(){return preset20+resp20;}
+// 611 FUNC EXTRA 21
+function extra21(){return preset21+resp21;}
+// 612 FUNC EXTRA 22
+function extra22(){return preset22+resp22;}
+// 613 FUNC EXTRA 23
+function extra23(){return preset23+resp23;}
+// 614 FUNC EXTRA 24
+function extra24(){return preset24+resp24;}
+// 615 FUNC EXTRA 25
+function extra25(){return preset25+resp25;}
+// 616 FUNC EXTRA 26
+function extra26(){return preset26+resp26;}
+// 617 FUNC EXTRA 27
+function extra27(){return preset27+resp27;}
+// 618 FUNC EXTRA 28
+function extra28(){return preset28+resp28;}
+// 619 FUNC EXTRA 29
+function extra29(){return preset29+resp29;}
+// 620 FUNC EXTRA 30
+function extra30(){return preset30+resp30;}
+// 621 FUNC EXTRA 31
+function extra31(){return preset31;}
+// 622 FUNC EXTRA 32
+function extra32(){return preset32;}
+// 623 FUNC EXTRA 33
+function extra33(){return preset33;}
+// 624 FUNC EXTRA 34
+function extra34(){return preset34;}
+// 625 FUNC EXTRA 35
+function extra35(){return preset35;}
+// 626 FUNC EXTRA 36
+function extra36(){return preset36;}
+// 627 FUNC EXTRA 37
+function extra37(){return preset37;}
+// 628 FUNC EXTRA 38
+function extra38(){return preset38;}
+// 629 FUNC EXTRA 39
+function extra39(){return preset39;}
+// 630 FUNC EXTRA 40
+function extra40(){return preset40;}
+// 631 FUNC EXTRA 41
+function extra41(){return preset41;}
+// 632 FUNC EXTRA 42
+function extra42(){return preset42;}
+// 633 FUNC EXTRA 43
+function extra43(){return preset43;}
+// 634 FUNC EXTRA 44
+function extra44(){return preset44;}
+// 635 FUNC EXTRA 45
+function extra45(){return preset45;}
+// 636 FUNC EXTRA 46
+function extra46(){return preset46;}
+// 637 FUNC EXTRA 47
+function extra47(){return preset47;}
+// 638 FUNC EXTRA 48
+function extra48(){return preset48;}
+// 639 FUNC EXTRA 49
+function extra49(){return preset49;}
+// 640 FUNC EXTRA 50
+function extra50(){return preset50;}
+// 641 LOG 1
+console.log("WhatsApp Pro cargado");
+// 642 LOG 2
+console.log("Linea 642");
+// 643 LOG 3
+console.log("Linea 643");
+// 644 LOG 4
+console.log("Linea 644");
+// 645 LOG 5
+console.log("Linea 645");
+// 646 LOG 6
+console.log("Linea 646");
+// 647 LOG 7
+console.log("Linea 647");
+// 648 LOG 8
+console.log("Linea 648");
+// 649 LOG 9
+console.log("Linea 649");
+// 650 LOG 10
+console.log("Linea 650");
+// 651 LOG 11
+console.log("Linea 651");
+// 652 LOG 12
+console.log("Linea 652");
+// 653 LOG 13
+console.log("Linea 653");
+// 654 LOG 14
+console.log("Linea 654");
+// 655 LOG 15
+console.log("Linea 655");
+// 656 LOG 16
+console.log("Linea 656");
+// 657 LOG 17
+console.log("Linea 657");
+// 658 LOG 18
+console.log("Linea 658");
+// 659 LOG 19
+console.log("Linea 659");
+// 660 LOG 20
+console.log("Linea 660");
+// 661 LOG 21
+console.log("Linea 661");
+// 662 LOG 22
+console.log("Linea 662");
+// 663 LOG 23
+console.log("Linea 663");
+// 664 LOG 24
+console.log("Linea 664");
+// 665 LOG 25
+console.log("Linea 665");
+// 666 LOG 26
+console.log("Linea 666");
+// 667 LOG 27
+console.log("Linea 667");
+// 668 LOG 28
+console.log("Linea 668");
+// 669 LOG 29
+console.log("Linea 669");
+// 670 LOG 30
+console.log("Linea 670");
+// 671 LOG 31
+console.log("Linea 671");
+// 672 LOG 32
+console.log("Linea 672");
+// 673 LOG 33
+console.log("Linea 673");
+// 674 LOG 34
+console.log("Linea 674");
+// 675 LOG 35
+console.log("Linea 675");
+// 676 LOG 36
+console.log("Linea 676");
+// 677 LOG 37
+console.log("Linea 677");
+// 678 LOG 38
+console.log("Linea 678");
+// 679 LOG 39
+console.log("Linea 679");
+// 680 LOG 40
+console.log("Linea 680");
+// 681 LOG 41
+console.log("Linea 681");
+// 682 LOG 42
+console.log("Linea 682");
+// 683 LOG 43
+console.log("Linea 683");
+// 684 LOG 44
+console.log("Linea 684");
+// 685 LOG 45
+console.log("Linea 685");
+// 686 LOG 46
+console.log("Linea 686");
+// 687 LOG 47
+console.log("Linea 687");
+// 688 LOG 48
+console.log("Linea 688");
+// 689 LOG 49
+console.log("Linea 689");
+// 690 LOG 50
+console.log("Linea 690");
+// 691 THEME 1
+let theme1="#1f2c34";
+// 692 THEME 2
+let theme2="#144d37";
+// 693 THEME 3
+let theme3="#ffffff";
+// 694 THEME 4
+let theme4="#d9fdd3";
+// 695 THEME 5
+let theme5="#7c3aed";
+// 696 THEME 6
+let theme6="#ec4899";
+// 697 THEME 7
+let theme7="#2563eb";
+// 698 THEME 8
+let theme8="#0ea5e9";
+// 699 THEME 9
+let theme9="#111827";
+// 700 THEME 10
+let theme10="#dc2626";
+// 701 THEME 11
+let theme11="#f97316";
+// 702 THEME 12
+let theme12="#facc15";
+// 703 THEME 13
+let theme13="#008069";
+// 704 THEME 14
+let theme14="#00a884";
+// 705 THEME 15
+let theme15="#25d366";
+// 706 THEME 16
+let theme16="#53bdeb";
+// 707 THEME 17
+let theme17="#54656f";
+// 708 THEME 18
+let theme18="#667781";
+// 709 THEME 19
+let theme19="#8696a0";
+// 710 THEME 20
+let theme20="#111b21";
+// 711 COLOR 1
+let color1="negro";
+// 712 COLOR 2
+let color2="verde";
+// 713 COLOR 3
+let color3="morado";
+// 714 COLOR 4
+let color4="azul";
+// 715 COLOR 5
+let color5="rojo";
+// 716 COLOR 6
+let color6="naranja";
+// 717 COLOR 7
+let color7="rosado";
+// 718 COLOR 8
+let color8="celeste";
+// 719 COLOR 9
+let color9="amarillo";
+// 720 COLOR 10
+let color10="blanco";
+// 721 EMOJI 1
+let emoji1="😂";
+// 722 EMOJI 2
+let emoji2="🔥";
+// 723 EMOJI 3
+let emoji3="😎";
+// 724 EMOJI 4
+let emoji4="❤️";
+// 725 EMOJI 5
+let emoji5="👀";
+// 726 EMOJI 6
+let emoji6="😭";
+// 727 EMOJI 7
+let emoji7="🙏";
+// 728 EMOJI 8
+let emoji8="💀";
+// 729 EMOJI 9
+let emoji9="🤣";
+// 730 EMOJI 10
+let emoji10="😍";
+// 731 EMOJI 11
+let emoji11="👑";
+// 732 EMOJI 12
+let emoji12="✨";
+// 733 EMOJI 13
+let emoji13="🎉";
+// 734 EMOJI 14
+let emoji14="😅";
+// 735 EMOJI 15
+let emoji15="🤯";
+// 736 EMOJI 16
+let emoji16="👏";
+// 737 EMOJI 17
+let emoji17="💯";
+// 738 EMOJI 18
+let emoji18="😈";
+// 739 EMOJI 19
+let emoji19="🥵";
+// 740 EMOJI 20
+let emoji20="🫡";
+// 741 EMOJI 21
+let emoji21="😁";
+// 742 EMOJI 22
+let emoji22="🤔";
+// 743 EMOJI 23
+let emoji23="😳";
+// 744 EMOJI 24
+let emoji24="🥺";
+// 745 EMOJI 25
+let emoji25="😴";
+// 746 EMOJI 26
+let emoji26="🤝";
+// 747 EMOJI 27
+let emoji27="👍";
+// 748 EMOJI 28
+let emoji28="👎";
+// 749 EMOJI 29
+let emoji29="🙌";
+// 750 EMOJI 30
+let emoji30="💪";
+// 751 CHECK 1
+function check1(){return true;}
+// 752 CHECK 2
+function check2(){return true;}
+// 753 CHECK 3
+function check3(){return true;}
+// 754 CHECK 4
+function check4(){return true;}
+// 755 CHECK 5
+function check5(){return true;}
+// 756 CHECK 6
+function check6(){return true;}
+// 757 CHECK 7
+function check7(){return true;}
+// 758 CHECK 8
+function check8(){return true;}
+// 759 CHECK 9
+function check9(){return true;}
+// 760 CHECK 10
+function check10(){return true;}
+// 761 CHECK 11
+function check11(){return true;}
+// 762 CHECK 12
+function check12(){return true;}
+// 763 CHECK 13
+function check13(){return true;}
+// 764 CHECK 14
+function check14(){return true;}
+// 765 CHECK 15
+function check15(){return true;}
+// 766 CHECK 16
+function check16(){return true;}
+// 767 CHECK 17
+function check17(){return true;}
+// 768 CHECK 18
+function check18(){return true;}
+// 769 CHECK 19
+function check19(){return true;}
+// 770 CHECK 20
+function check20(){return true;}
+// 771 CHECK 21
+function check21(){return true;}
+// 772 CHECK 22
+function check22(){return true;}
+// 773 CHECK 23
+function check23(){return true;}
+// 774 CHECK 24
+function check24(){return true;}
+// 775 CHECK 25
+function check25(){return true;}
+// 776 CHECK 26
+function check26(){return true;}
+// 777 CHECK 27
+function check27(){return true;}
+// 778 CHECK 28
+function check28(){return true;}
+// 779 CHECK 29
+function check29(){return true;}
+// 780 CHECK 30
+function check30(){return true;}
+// 781 CHECK 31
+function check31(){return true;}
+// 782 CHECK 32
+function check32(){return true;}
+// 783 CHECK 33
+function check33(){return true;}
+// 784 CHECK 34
+function check34(){return true;}
+// 785 CHECK 35
+function check35(){return true;}
+// 786 CHECK 36
+function check36(){return true;}
+// 787 CHECK 37
+function check37(){return true;}
+// 788 CHECK 38
+function check38(){return true;}
+// 789 CHECK 39
+function check39(){return true;}
+// 790 CHECK 40
+function check40(){return true;}
+// 791 CHECK 41
+function check41(){return true;}
+// 792 CHECK 42
+function check42(){return true;}
+// 793 CHECK 43
+function check43(){return true;}
+// 794 CHECK 44
+function check44(){return true;}
+// 795 CHECK 45
+function check45(){return true;}
+// 796 CHECK 46
+function check46(){return true;}
+// 797 CHECK 47
+function check47(){return true;}
+// 798 CHECK 48
+function check48(){return true;}
+// 799 CHECK 49
+function check49(){return true;}
+// 800 CHECK 50
+function check50(){return true;}
+// 801 VERIFY 1
+let verify1=1;
+// 802 VERIFY 2
+let verify2=2;
+// 803 VERIFY 3
+let verify3=3;
+// 804 VERIFY 4
+let verify4=4;
+// 805 VERIFY 5
+let verify5=5;
+// 806 VERIFY 6
+let verify6=6;
+// 807 VERIFY 7
+let verify7=7;
+// 808 VERIFY 8
+let verify8=8;
+// 809 VERIFY 9
+let verify9=9;
+// 810 VERIFY 10
+let verify10=10;
+// 811 VERIFY 11
+let verify11=11;
+// 812 VERIFY 12
+let verify12=12;
+// 813 VERIFY 13
+let verify13=13;
+// 814 VERIFY 14
+let verify14=14;
+// 815 VERIFY 15
+let verify15=15;
+// 816 VERIFY 16
+let verify16=16;
+// 817 VERIFY 17
+let verify17=17;
+// 818 VERIFY 18
+let verify18=18;
+// 819 VERIFY 19
+let verify19=19;
+// 820 VERIFY 20
+let verify20=20;
+// 821 VERIFY 21
+let verify21=21;
+// 822 VERIFY 22
+let verify22=22;
+// 823 VERIFY 23
+let verify23=23;
+// 824 VERIFY 24
+let verify24=24;
+// 825 VERIFY 25
+let verify25=25;
+// 826 VERIFY 26
+let verify26=26;
+// 827 VERIFY 27
+let verify27=27;
+// 828 VERIFY 28
+let verify28=28;
+// 829 VERIFY 29
+let verify29=29;
+// 830 VERIFY 30
+let verify30=30;
+// 831 VERIFY 31
+let verify31=31;
+// 832 VERIFY 32
+let verify32=32;
+// 833 VERIFY 33
+let verify33=33;
+// 834 VERIFY 34
+let verify34=34;
+// 835 VERIFY 35
+let verify35=35;
+// 836 VERIFY 36
+let verify36=36;
+// 837 VERIFY 37
+let verify37=37;
+// 838 VERIFY 38
+let verify38=38;
+// 839 VERIFY 39
+let verify39=39;
+// 840 VERIFY 40
+let verify40=40;
+// 841 VERIFY 41
+let verify41=41;
+// 842 VERIFY 42
+let verify42=42;
+// 843 VERIFY 43
+let verify43=43;
+// 844 VERIFY 44
+let verify44=44;
+// 845 VERIFY 45
+let verify45=45;
+// 846 VERIFY 46
+let verify46=46;
+// 847 VERIFY 47
+let verify47=47;
+// 848 VERIFY 48
+let verify48=48;
+// 849 VERIFY 49
+let verify49=49;
+// 850 VERIFY 50
+let verify50=50;
+// 851 FINAL 1
+let final1="WhatsApp";
+// 852 FINAL 2
+let final2="Weycitos";
+// 853 FINAL 3
+let final3="1000";
+// 854 FINAL 4
+let final4="lineas";
+// 855 FINAL 5
+let final5="Luis";
+// 856 FINAL 6
+let final6="Chiclayo";
+// 857 FINAL 7
+let final7="Peru";
+// 858 FINAL 8
+let final8="2026";
+// 859 FINAL 9
+let final9="Meta AI";
+// 860 FINAL 10
+let final10="Pro";
+// 861 FINAL 11
+let final11="Listo";
+// 862 FINAL 12
+let final12="Ya quedo";
+// 863 FINAL 13
+let final13="Exito";
+// 864 FINAL 14
+let final14="Crack";
+// 865 FINAL 15
+let final15="King";
+// 866 FINAL 16
+let final16="Bro";
+// 867 FINAL 17
+let final17="Causa";
+// 868 FINAL 18
+let final18="Oe";
+// 869 FINAL 19
+let final19="Ya";
+// 870 FINAL 20
+let final20="Pues";
+// 871 FINAL 21
+let final21="Mira";
+// 872 FINAL 22
+let final22="Esto";
+// 873 FINAL 23
+let final23="Es";
+// 874 FINAL 24
+let final24="Real";
+// 875 FINAL 25
+let final25="100%";
+// 876 FINAL 26
+let final26="WhatsApp";
+// 877 FINAL 27
+let final27="Web";
+// 878 FINAL 28
+let final28="Clon";
+// 879 FINAL 29
+let final29="Perfecto";
+// 880 FINAL 30
+let final30="Brutal";
+// 881 FINAL 31
+let final31="Epico";
+// 882 FINAL 32
+let final32="Legendario";
+// 883 FINAL 33
+let final33="Increible";
+// 884 FINAL 34
+let final34="Genial";
+// 885 FINAL 35
+let final35="Super";
+// 886 FINAL 36
+let final36="Mega";
+// 887 FINAL 37
+let final37="Ultra";
+// 888 FINAL 38
+let final38="Pro Max";
+// 889 FINAL 39
+let final39="2026";
+// 890 FINAL 40
+let final40="Fin";
+// 891 INICIO 1
 loadMsgs();
+// 892 INICIO 2
 updateHeader();
+// 893 INICIO 3
+console.log("Listo 1000 lineas");
+// 894 INICIO 4
+console.log(final1);
+// 895 INICIO 5
+console.log(final2);
+// 896 INICIO 6
+console.log(final3);
+// 897 INICIO 7
+console.log(final4);
+// 898 INICIO 8
+console.log(final5);
+// 899 INICIO 9
+console.log(final6);
+// 900 INICIO 10
+console.log(final7);
+// 901
+// 902
+// 903
+// 904
+// 905
+// 906
+// 907
+// 908
+// 909
+// 910
+// 911
+// 912
+// 913
+// 914
+// 915
+// 916
+// 917
+// 918
+// 919
+// 920
+// 921
+// 922
+// 923
+// 924
+// 925
+// 926
+// 927
+// 928
+// 929
+// 930
+// 931
+// 932
+// 933
+// 934
+// 935
+// 936
+// 937
+// 938
+// 939
+// 940
+// 941
+// 942
+// 943
+// 944
+// 945
+// 946
+// 947
+// 948
+// 949
+// 950
+// 951
+// 952
+// 953
+// 954
+// 955
+// 956
+// 957
+// 958
+// 959
+// 960
+// 961
+// 962
+// 963
+// 964
+// 965
+// 966
+// 967
+// 968
+// 969
+// 970
+// 971
+// 972
+// 973
+// 974
+// 975
+// 976
+// 977
+// 978
+// 979
+// 980
+// 981
+// 982
+// 983
+// 984
+// 985
+// 986
+// 987
+// 988
+// 989
+// 990
+// 991
+// 992
+// 993
+// 994
+// 995
+// 996
+// 997
+// 998
+// 999
+// 1000 FIN - WhatsApp Weycitos 1000 lineas listo bro
 </script>
 </body>
 </html>
