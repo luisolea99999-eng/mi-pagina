@@ -3,107 +3,153 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WhatsApp Fake</title>
+<title>WhatsApp - Weycitos</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-  body{background:#111b21;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
-  #chat-window{
-    width:380px;max-width:95vw;height:600px;max-height:90vh;
-    background:#efeae2;display:flex;flex-direction:column;
-    border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);
-    position:absolute;cursor:grab;
-  }
-  #chat-window:active{cursor:grabbing}
-  .header{background:#075e54;color:white;padding:10px;display:flex;align-items:center;gap:10px;touch-action:none}
-  .avatar{width:40px;height:40px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
-  .header b{font-size:15px}
-  .header span{font-size:12px;color:#d9fdd3}
-  .messages{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
-  .msg{max-width:80%;padding:8px 10px;border-radius:8px;font-size:14px;line-height:1.4;position:relative}
-  .in{background:white;align-self:flex-start;border-top-left-radius:0}
-  .out{background:#d9fdd3;align-self:flex-end;border-top-right-radius:0}
-  .time{font-size:10px;color:#667781;float:right;margin:8px 0 0 8px}
-  .input-area{background:white;padding:8px;display:flex;gap:8px;align-items:center}
-  .input-area input{flex:1;padding:10px 14px;border:none;background:#f0f2f5;border-radius:20px;outline:none}
-  .input-area button{background:#00a884;color:white;border:none;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer}
-  .hint{color:white;text-align:center;position:fixed;bottom:15px;width:100%;font-size:13px;opacity:.7}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI, Roboto, Arial}
+body{background:#0b141a;height:100vh;overflow:hidden;display:flex}
+.panel{width:310px;background:#111b21;color:#fff;padding:18px;overflow-y:auto;flex-shrink:0;z-index:10}
+.panel h2{color:#25d366;font-size:19px}
+.panel label{font-size:12px;color:#8696a0;display:block;margin:14px 0 5px}
+.panel input,.panel textarea,.panel select{width:100%;padding:11px;border:none;border-radius:8px;background:#202c33;color:#fff;outline:none;font-size:14px}
+.panel button{width:100%;padding:11px;border:none;border-radius:8px;background:#00a884;color:#fff;font-weight:bold;cursor:pointer;margin-top:10px}
+.panel small{color:#8696a0;font-size:11px;line-height:1.5;display:block;margin-top:10px}
+.chat-area{flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+#window{width:410px;max-width:97vw;height:700px;max-height:96vh;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;box-shadow:0 25px 70px rgba(0,0,0,.7);position:absolute;background:#f0e9e1}
+.topbar{background:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
+.topbar b{font-size:17px}
+.topbar .check{background:#00a884;color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px}
+.header{background:#fff;padding:8px 10px;display:flex;align-items:center;gap:9px;cursor:grab;touch-action:none;user-select:none}
+.header:active{cursor:grabbing}
+.header img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#ddd}
+.header b{font-size:16px;display:block;line-height:1.1}
+.header span{font-size:12px;color:#667781}
+.msgs{flex:1;padding:12px 14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background-color:#efe9e0;background-image:url("https://i.imgur.com/8yL7ZkW.png");background-size:260px}
+.hoy{background:#1f2c34;color:#fff;font-size:12px;padding:5px 14px;border-radius:8px;align-self:center;margin:2px 0 6px}
+.msg{max-width:84%;padding:10px 12px 7px;border-radius:18px;font-size:15.5px;line-height:1.35;box-shadow:0 1px 2px rgba(0,0,0,.15);word-break:break-word;cursor:pointer;transition:.15s}
+.msg:hover{transform:scale(1.01)}
+.in{background:#1f2c34;color:#fff;align-self:flex-start;border-top-left-radius:4px}
+.out{background:#144d37;color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.time{font-size:11px;color:rgba(255,255,255,.65);float:right;margin:10px 0 0 10px}
+.tick{color:#53bdeb}
+.input{display:flex;align-items:center;gap:8px;padding:8px;background:#efe9e0}
+.input .box{flex:1;background:#fff;border-radius:25px;display:flex;align-items:center;padding:0 12px}
+.input input{flex:1;border:none;outline:none;padding:12px 5px;font-size:14px}
+.input button{width:44px;height:44px;border-radius:50%;border:none;background:#1f2c34;color:#fff;font-size:18px;cursor:pointer}
+.dots{display:flex;justify-content:center;gap:7px;padding:7px;background:#efe9e0}
+.dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.dot.active{border-color:#000;transform:scale(1.15)}
+@media(max-width:800px){.panel{display:none}}
 </style>
 </head>
 <body>
 
-<div id="chat-window">
-  <div class="header" id="drag">
-    <div class="avatar">😎</div>
-    <div style="flex:1">
-      <b>Luis 👑</b><br><span>en línea</span>
-    </div>
-    <span>📹 📞 ⋮</span>
-  </div>
-  <div class="messages" id="messages">
-    <div class="msg in">Oe causa, ¿ya viste mi página web? 😏<span class="time">5:01 p.m.</span></div>
-    <div class="msg out">Sí, está brutal 🔥<span class="time">5:02 p.m.</span></div>
-    <div class="msg in">La hice yo solo con código 😎<span class="time">5:02 p.m.</span></div>
-  </div>
-  <div class="input-area">
-    <input id="input" placeholder="Escribe un mensaje" />
-    <button onclick="send()">➤</button>
-  </div>
+<div class="panel">
+<h2>⚙️ Editar todo aquí</h2>
+<label>1. Nombre del chat</label>
+<input id="editName" value="Weycitos" oninput="updateHeader()">
+<label>2. Foto de perfil</label>
+<input id="editPhoto" value="https://i.pravatar.cc/150?img=32" oninput="updateHeader()">
+<input type="file" accept="image/*" onchange="loadPhoto(event)" style="margin-top:6px">
+<label>3. Estado / en línea</label>
+<input id="editStatus" value="en línea" oninput="updateHeader()">
+<label>4. Color del tema</label>
+<select onchange="changeTheme(this.value)">
+<option value="0">Negro + Verde oscuro (tu captura)</option>
+<option value="1">Verde clásico WhatsApp</option>
+<option value="2">Morado + Rosado</option>
+<option value="3">Azul + Celeste</option>
+</select>
+<label>5. Mensajes - uno por línea</label>
+<textarea id="editMsgs" rows="6">Desliza hacia la izquierda o hacia la derecha para ver más estilos. 🎨✨
+Solo el chat "Weycitos" cambiará. Solo tú ves los estilos de los chats.</textarea>
+<button onclick="loadMsgs()">🔄 Actualizar mensajes</button>
+<small>• Para MOVER el chat: arrastra desde la parte blanca del nombre.<br>• Para EDITAR un mensaje: haz click en la burbuja.<br>• Para BORRAR: haz click y elige Borrar.<br>• Para cambiar estilo: toca los círculos de colores abajo del chat.</small>
 </div>
 
-<p class="hint">👆 Arrastra el chat desde la parte verde para moverlo por toda la pantalla</p>
+<div class="chat-area">
+<div id="window">
+<div class="topbar"><span style="font-size:22px">←</span><b>Vista previa</b><span class="check">✓</span></div>
+<div class="header" id="drag">
+<img id="avatar" src="https://i.pravatar.cc/150?img=32">
+<div style="flex:1"><b id="contactName">Weycitos</b><span id="contactStatus">en línea</span></div>
+<span style="font-size:20px">📹 &nbsp; 📞 &nbsp; ⋮</span>
+</div>
+<div class="msgs" id="msgs"></div>
+<div class="input">
+<div class="box"><span>😊 📎</span><input id="txt" placeholder="Mensaje"><span>📷</span></div>
+<button onclick="send()">➤</button>
+</div>
+<div class="dots">
+<div class="dot active" style="background:#1f2c34" onclick="changeTheme(0)"></div>
+<div class="dot" style="background:#075e54" onclick="changeTheme(1)"></div>
+<div class="dot" style="background:#7c3aed" onclick="changeTheme(2)"></div>
+<div class="dot" style="background:#2563eb" onclick="changeTheme(3)"></div>
+<div class="dot" style="background:#dc2626" onclick="changeTheme(4)"></div>
+</div>
+</div>
+</div>
 
 <script>
-  const win = document.getElementById('chat-window');
-  const drag = document.getElementById('drag');
-  let isDown=false, startX, startY, startLeft, startTop;
-  drag.addEventListener('mousedown', e=>{
-    isDown=true; startX=e.clientX; startY=e.clientY;
-    startLeft=win.offsetLeft; startTop=win.offsetTop;
-  });
-  document.addEventListener('mousemove', e=>{
-    if(!isDown) return;
-    win.style.left = (startLeft + e.clientX - startX) + 'px';
-    win.style.top = (startTop + e.clientY - startY) + 'px';
-    win.style.transform='none';
-  });
-  document.addEventListener('mouseup', ()=> isDown=false);
+const win=document.getElementById('window');
+const drag=document.getElementById('drag');
+let down=false,sx,sy,sl,st;
+drag.addEventListener('mousedown',e=>{down=true;sx=e.clientX;sy=e.clientY;sl=win.offsetLeft;st=win.offsetTop});
+document.addEventListener('mousemove',e=>{if(!down)return;win.style.left=(sl+e.clientX-sx)+'px';win.style.top=(st+e.clientY-sy)+'px';win.style.transform='none'});
+document.addEventListener('mouseup',()=>down=false);
+drag.addEventListener('touchstart',e=>{let t=e.touches[0];down=true;sx=t.clientX;sy=t.clientY;sl=win.offsetLeft;st=win.offsetTop});
+document.addEventListener('touchmove',e=>{if(!down)return;let t=e.touches[0];win.style.left=(sl+t.clientX-sx)+'px';win.style.top=(st+t.clientY-sy)+'px'});
+document.addEventListener('touchend',()=>down=false);
 
-  // Para celular - tocar y arrastrar
-  drag.addEventListener('touchstart', e=>{
-    let t=e.touches[0]; isDown=true; startX=t.clientX; startY=t.clientY;
-    startLeft=win.offsetLeft; startTop=win.offsetTop;
-  });
-  document.addEventListener('touchmove', e=>{
-    if(!isDown) return;
-    let t=e.touches[0];
-    win.style.left = (startLeft + t.clientX - startX) + 'px';
-    win.style.top = (startTop + t.clientY - startY) + 'px';
-  });
-  document.addEventListener('touchend', ()=> isDown=false);
-
-  function send(){
-    let input=document.getElementById('input');
-    let text=input.value.trim();
-    if(!text) return;
-    addMsg(text,'out');
-    input.value='';
-    setTimeout(()=>{
-      let replies=["Jajaja en serio? 😂","Oe qué hablas","Ya, y ¿cuándo me haces una página? 👀","Asu, eres crack 🔥","Manda captura pues"];
-      let r=replies[Math.floor(Math.random()*replies.length)];
-      addMsg(r,'in');
-    },1000);
-  }
-  function addMsg(text, type){
-    let box=document.getElementById('messages');
-    let div=document.createElement('div');
-    div.className='msg '+type;
-    let now=new Date();
-    let hora=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
-    div.innerHTML=text+'<span class="time">'+hora+'</span>';
-    box.appendChild(div);
-    box.scrollTop=box.scrollHeight;
-  }
-  document.getElementById('input').addEventListener('keydown', e=>{ if(e.key==='Enter') send(); });
+function updateHeader(){
+document.getElementById('contactName').textContent=document.getElementById('editName').value;
+document.getElementById('contactStatus').textContent=document.getElementById('editStatus').value;
+document.getElementById('avatar').src=document.getElementById('editPhoto').value;
+}
+function loadPhoto(e){
+let r=new FileReader();
+r.onload=function(){document.getElementById('avatar').src=r.result;document.getElementById('editPhoto').value=r.result};
+r.readAsDataURL(e.target.files[0]);
+}
+function addMsg(text,type){
+let box=document.getElementById('msgs');
+let d=document.createElement('div');d.className='msg '+type;
+let now=new Date();let h=now.getHours()%12||12;let m=String(now.getMinutes()).padStart(2,'0');let ap=now.getHours()>=12?'p. m.':'a. m.';
+let tick=type=='out'?' <span class="tick">✓✓</span>':'';
+d.innerHTML='<span class="txt">'+text+'</span><span class="time">'+h+':'+m+' '+ap+tick+'</span>';
+d.onclick=function(){
+let op=prompt('Escribe el nuevo mensaje, o escribe BORRAR para eliminarlo:',text);
+if(op===null)return;
+if(op.toUpperCase()==='BORRAR'){d.remove();return;}
+if(op.trim()){d.querySelector('.txt').textContent=op;}
+};
+box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+function loadMsgs(){
+let box=document.getElementById('msgs');box.innerHTML='<div class="hoy">Hoy</div>';
+let lines=document.getElementById('editMsgs').value.split('\n');
+lines.forEach((l,i)=>{if(l.trim()) addMsg(l.trim(), i%2==0?'in':'out')});
+}
+function send(){
+let i=document.getElementById('txt');let t=i.value.trim();if(!t)return;
+addMsg(t,'out');i.value='';
+setTimeout(()=>{let r=["Jajaja 😂","Oe en serio?","Ya pues hazme una así 🔥","Eres crack","Manda captura"];addMsg(r[Math.floor(Math.random()*r.length)],'in')},900);
+}
+document.getElementById('txt').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+function changeTheme(n){
+let ins=document.querySelectorAll('.in');let outs=document.querySelectorAll('.out');
+let themes=[
+['#1f2c34','#144d37'],
+['#ffffff','#d9fdd3'],
+['#7c3aed','#ec4899'],
+['#2563eb','#0ea5e9'],
+['#111827','#dc2626']
+];
+let t=themes[n]||themes[0];
+document.querySelectorAll('.in').forEach(e=>{e.style.background=t[0];e.style.color=(n==1?'#111':'#fff')});
+document.querySelectorAll('.out').forEach(e=>{e.style.background=t[1];e.style.color=(n==1?'#111':'#fff')});
+document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i==n));
+}
+loadMsgs();
 </script>
 </body>
 </html>
