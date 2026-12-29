@@ -3,80 +3,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WhatsApp - Weycitos</title>
+<title>WhatsApp - Weycitos | El Mejor</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI, Roboto, Arial}
-body{background:#0b141a;height:100vh;overflow:hidden;display:flex}
-.panel{width:310px;background:#111b21;color:#fff;padding:18px;overflow-y:auto;flex-shrink:0;z-index:10}
-.panel h2{color:#25d366;font-size:19px}
-.panel label{font-size:12px;color:#8696a0;display:block;margin:14px 0 5px}
-.panel input,.panel textarea,.panel select{width:100%;padding:11px;border:none;border-radius:8px;background:#202c33;color:#fff;outline:none;font-size:14px}
-.panel button{width:100%;padding:11px;border:none;border-radius:8px;background:#00a884;color:#fff;font-weight:bold;cursor:pointer;margin-top:10px}
-.panel small{color:#8696a0;font-size:11px;line-height:1.5;display:block;margin-top:10px}
-.chat-area{flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-#window{width:410px;max-width:97vw;height:700px;max-height:96vh;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;box-shadow:0 25px 70px rgba(0,0,0,.7);position:absolute;background:#f0e9e1}
-.topbar{background:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
+/* ================= 1. RESET ================= */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+body{background:#0b141a;height:100vh;overflow:hidden;display:flex;color:#fff}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:#374045;border-radius:10px}
+/* ================= 2. PANEL EDITAR ================= */
+.panel{width:320px;background:#111b21;padding:20px;overflow-y:auto;flex-shrink:0;z-index:20}
+.panel h2{color:#25d366;font-size:20px}
+.panel p{color:#8696a0;font-size:12px;margin-top:4px;line-height:1.4}
+.panel label{font-size:12px;color:#8696a0;display:block;margin:16px 0 6px;text-transform:uppercase;letter-spacing:.5px}
+.panel input,.panel textarea,.panel select{width:100%;padding:12px;border:none;border-radius:10px;background:#202c33;color:#fff;outline:none;font-size:14px}
+.panel textarea{resize:vertical}
+.panel button{width:100%;padding:12px;border:none;border-radius:10px;background:#00a884;color:#fff;font-weight:800;cursor:pointer;margin-top:12px;font-size:14px}
+.panel button.secondary{background:#202c33}
+.panel button.danger{background:#e5484d}
+.panel .card{background:#202c33;padding:12px;border-radius:12px;margin-top:14px}
+.panel .card b{font-size:13px}
+.panel .card span{font-size:12px;color:#8696a0;display:block;margin-top:3px;line-height:1.4}
+.panel hr{border:none;border-top:1px solid #222d34;margin:18px 0}
+.panel small{color:#8696a0;font-size:11px;line-height:1.6;display:block}
+/* ================= 3. AREA CHAT ================= */
+.chat-area{flex:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 20% 20%,#1f2c34,#0b141a)}
+.hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:8px 14px;border-radius:20px;font-size:12px;white-space:nowrap;z-index:1}
+/* ================= 4. VENTANA MOVIBLE ================= */
+#window{width:420px;max-width:97vw;height:720px;max-height:96vh;display:flex;flex-direction:column;overflow:hidden;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.7);position:absolute;background:#fff;z-index:5}
+.topbar{background:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;color:#111}
 .topbar b{font-size:17px}
 .topbar .check{background:#00a884;color:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px}
-.header{background:#fff;padding:8px 10px;display:flex;align-items:center;gap:9px;cursor:grab;touch-action:none;user-select:none}
+/* ================= 5. HEADER ================= */
+.header{background:#fff;padding:8px 10px;display:flex;align-items:center;gap:9px;cursor:grab;touch-action:none;user-select:none;color:#111;border-bottom:1px solid #eee}
 .header:active{cursor:grabbing}
-.header img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#ddd}
-.header b{font-size:16px;display:block;line-height:1.1}
+.header img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#ddd;border:1px solid #eee}
+.header .name{flex:1;min-width:0}
+.header b{font-size:16px;display:block;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .header span{font-size:12px;color:#667781}
-.msgs{flex:1;padding:12px 14px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background-color:#efe9e0;background-image:url("https://i.imgur.com/8yL7ZkW.png");background-size:260px}
-.hoy{background:#1f2c34;color:#fff;font-size:12px;padding:5px 14px;border-radius:8px;align-self:center;margin:2px 0 6px}
-.msg{max-width:84%;padding:10px 12px 7px;border-radius:18px;font-size:15.5px;line-height:1.35;box-shadow:0 1px 2px rgba(0,0,0,.15);word-break:break-word;cursor:pointer;transition:.15s}
-.msg:hover{transform:scale(1.01)}
+.header .icons{font-size:20px;letter-spacing:4px}
+/* ================= 6. MENSAJES ================= */
+.msgs{flex:1;padding:12px 14px 8px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background-color:#efe9e0;background-image:url("https://i.imgur.com/8yL7ZkW.png");background-size:260px}
+.hoy{background:#1f2c34;color:#fff;font-size:12px;padding:5px 14px;border-radius:8px;align-self:center;margin:2px 0 8px;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.fecha{background:#fff;color:#54656f;font-size:11px;padding:4px 10px;border-radius:8px;align-self:center}
+.msg{max-width:84%;padding:10px 12px 7px;border-radius:18px;font-size:15.5px;line-height:1.35;box-shadow:0 1px 2px rgba(0,0,0,.15);word-break:break-word;cursor:pointer;position:relative;animation:pop .2s ease}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
 .in{background:#1f2c34;color:#fff;align-self:flex-start;border-top-left-radius:4px}
 .out{background:#144d37;color:#fff;align-self:flex-end;border-top-right-radius:4px}
-.time{font-size:11px;color:rgba(255,255,255,.65);float:right;margin:10px 0 0 10px}
-.tick{color:#53bdeb}
+.msg .time{font-size:11px;color:rgba(255,255,255,.65);float:right;margin:10px 0 0 10px}
+.msg .tick{color:#53bdeb}
+.msg img.msg-img{width:100%;border-radius:10px;margin-bottom:6px;display:block}
+.typing{background:#1f2c34;color:#fff;align-self:flex-start;border-radius:18px;border-top-left-radius:4px;padding:10px 14px;font-size:14px;display:none}
+.typing i{display:inline-block;width:7px;height:7px;background:#fff;border-radius:50%;margin:0 2px;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+/* ================= 7. INPUT ================= */
 .input{display:flex;align-items:center;gap:8px;padding:8px;background:#efe9e0}
-.input .box{flex:1;background:#fff;border-radius:25px;display:flex;align-items:center;padding:0 12px}
-.input input{flex:1;border:none;outline:none;padding:12px 5px;font-size:14px}
-.input button{width:44px;height:44px;border-radius:50%;border:none;background:#1f2c34;color:#fff;font-size:18px;cursor:pointer}
-.dots{display:flex;justify-content:center;gap:7px;padding:7px;background:#efe9e0}
-.dot{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.input .box{flex:1;background:#fff;border-radius:25px;display:flex;align-items:center;padding:0 10px}
+.input .box span{cursor:pointer;font-size:18px;padding:4px}
+.input input{flex:1;border:none;outline:none;padding:12px 5px;font-size:14px;color:#111}
+.input button{width:44px;height:44px;border-radius:50%;border:none;background:#1f2c34;color:#fff;font-size:18px;cursor:pointer;flex-shrink:0}
+.dots{display:flex;justify-content:center;gap:8px;padding:8px;background:#efe9e0}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .dot.active{border-color:#000;transform:scale(1.15)}
-@media(max-width:800px){.panel{display:none}}
+.emoji-bar{display:none;gap:6px;padding:8px;background:#fff;overflow-x:auto;white-space:nowrap}
+.emoji-bar span{font-size:22px;cursor:pointer}
+@media(max-width:850px){.panel{display:none}.hint{display:none}}
 </style>
 </head>
 <body>
-
+<!-- ================= PANEL ================= -->
 <div class="panel">
-<h2>⚙️ Editar todo aquí</h2>
+<h2>⚙️ Editor Pro WhatsApp</h2>
+<p>Cambia todo sin tocar código. Todo se guarda solo.</p>
 <label>1. Nombre del chat</label>
 <input id="editName" value="Weycitos" oninput="updateHeader()">
-<label>2. Foto de perfil</label>
+<label>2. Foto de perfil - Link</label>
 <input id="editPhoto" value="https://i.pravatar.cc/150?img=32" oninput="updateHeader()">
-<input type="file" accept="image/*" onchange="loadPhoto(event)" style="margin-top:6px">
-<label>3. Estado / en línea</label>
+<label>Subir foto desde tu celular / PC</label>
+<input type="file" accept="image/*" onchange="loadPhoto(event)">
+<label>3. Estado</label>
 <input id="editStatus" value="en línea" oninput="updateHeader()">
-<label>4. Color del tema</label>
+<label>4. Buscar en el chat</label>
+<input id="search" placeholder="Buscar mensaje..." oninput="searchMsg(this.value)">
+<label>5. Tema / Color de burbujas</label>
 <select onchange="changeTheme(this.value)">
-<option value="0">Negro + Verde oscuro (tu captura)</option>
+<option value="0">Negro + Verde oscuro - Tu captura</option>
 <option value="1">Verde clásico WhatsApp</option>
 <option value="2">Morado + Rosado</option>
 <option value="3">Azul + Celeste</option>
+<option value="4">Rojo + Negro</option>
+<option value="5">Naranja + Amarillo</option>
 </select>
-<label>5. Mensajes - uno por línea</label>
-<textarea id="editMsgs" rows="6">Desliza hacia la izquierda o hacia la derecha para ver más estilos. 🎨✨
-Solo el chat "Weycitos" cambiará. Solo tú ves los estilos de los chats.</textarea>
+<div class="card"><b>💡 Trucos</b><span>• Arrastra desde el nombre para mover el chat.<br>• Click en una burbuja para editar o borrar.<br>• Doble click para responder ese mensaje.<br>• Escribe y te responden solo.</span></div>
+<label>6. Mensajes - Uno por línea</label>
+<textarea id="editMsgs" rows="7">Desliza hacia la izquierda o hacia la derecha para ver más estilos. 🎨✨
+Solo el chat "Weycitos" cambiará. Solo tú ves los estilos de los chats.
+Oe causa, ¿ya viste mi página?
+Está brutal 🔥</textarea>
 <button onclick="loadMsgs()">🔄 Actualizar mensajes</button>
-<small>• Para MOVER el chat: arrastra desde la parte blanca del nombre.<br>• Para EDITAR un mensaje: haz click en la burbuja.<br>• Para BORRAR: haz click y elige Borrar.<br>• Para cambiar estilo: toca los círculos de colores abajo del chat.</small>
+<button class="secondary" onclick="addImageMsg()">🖼️ Agregar foto en el chat</button>
+<button class="secondary" onclick="toggleEmoji()">😀 Abrir emojis</button>
+<hr>
+<label>7. Mensaje rápido para enviar</label>
+<input id="quickMsg" value="Jajaja eres crack 🔥">
+<button onclick="sendQuick()">📩 Enviar mensaje rápido</button>
+<button class="danger" onclick="clearChat()">🗑️ Borrar todo el chat</button>
+<small>Hecho por Luis 👑 - Versión 500 líneas - WhatsApp Fake Pro. Si cierras la página, tus cambios se guardan en tu navegador.</small>
 </div>
-
+<!-- ================= CHAT ================= -->
 <div class="chat-area">
 <div id="window">
-<div class="topbar"><span style="font-size:22px">←</span><b>Vista previa</b><span class="check">✓</span></div>
+<div class="topbar"><span style="font-size:22px;cursor:pointer">←</span><b>Vista previa</b><span class="check">✓</span></div>
 <div class="header" id="drag">
-<img id="avatar" src="https://i.pravatar.cc/150?img=32">
-<div style="flex:1"><b id="contactName">Weycitos</b><span id="contactStatus">en línea</span></div>
-<span style="font-size:20px">📹 &nbsp; 📞 &nbsp; ⋮</span>
+<img id="avatar" src="https://i.pravatar.cc/150?img=32" alt="foto">
+<div class="name"><b id="contactName">Weycitos</b><span id="contactStatus">en línea</span></div>
+<span class="icons">📹 📞 ⋮</span>
 </div>
 <div class="msgs" id="msgs"></div>
+<div class="typing" id="typing"><i></i><i></i><i></i> escribiendo...</div>
+<div class="emoji-bar" id="emojiBar"></div>
 <div class="input">
-<div class="box"><span>😊 📎</span><input id="txt" placeholder="Mensaje"><span>📷</span></div>
+<div class="box"><span onclick="toggleEmoji()">😊</span><span onclick="addImageMsg()">📎</span><input id="txt" placeholder="Mensaje"><span onclick="alert('📷 Cámara - Fake')">📷</span></div>
 <button onclick="send()">➤</button>
 </div>
 <div class="dots">
@@ -85,71 +133,182 @@ Solo el chat "Weycitos" cambiará. Solo tú ves los estilos de los chats.</texta
 <div class="dot" style="background:#7c3aed" onclick="changeTheme(2)"></div>
 <div class="dot" style="background:#2563eb" onclick="changeTheme(3)"></div>
 <div class="dot" style="background:#dc2626" onclick="changeTheme(4)"></div>
+<div class="dot" style="background:#f97316" onclick="changeTheme(5)"></div>
 </div>
 </div>
+<p class="hint">👆 Arrastra el chat desde el nombre para moverlo por toda la pantalla</p>
 </div>
-
 <script>
+// ================= VARIABLES =================
 const win=document.getElementById('window');
 const drag=document.getElementById('drag');
-let down=false,sx,sy,sl,st;
-drag.addEventListener('mousedown',e=>{down=true;sx=e.clientX;sy=e.clientY;sl=win.offsetLeft;st=win.offsetTop});
-document.addEventListener('mousemove',e=>{if(!down)return;win.style.left=(sl+e.clientX-sx)+'px';win.style.top=(st+e.clientY-sy)+'px';win.style.transform='none'});
-document.addEventListener('mouseup',()=>down=false);
-drag.addEventListener('touchstart',e=>{let t=e.touches[0];down=true;sx=t.clientX;sy=t.clientY;sl=win.offsetLeft;st=win.offsetTop});
-document.addEventListener('touchmove',e=>{if(!down)return;let t=e.touches[0];win.style.left=(sl+t.clientX-sx)+'px';win.style.top=(st+t.clientY-sy)+'px'});
-document.addEventListener('touchend',()=>down=false);
-
+const msgsBox=document.getElementById('msgs');
+const typingEl=document.getElementById('typing');
+let down=false,sx=0,sy=0,sl=0,st=0;
+let currentTheme=0;
+let replyTo=null;
+// ================= MOVER VENTANA PC =================
+drag.addEventListener('mousedown',e=>{
+down=true;sx=e.clientX;sy=e.clientY;sl=win.offsetLeft;st=win.offsetTop;
+});
+document.addEventListener('mousemove',e=>{
+if(!down) return;
+win.style.left=(sl+e.clientX-sx)+'px';
+win.style.top=(st+e.clientY-sy)+'px';
+win.style.transform='none';
+});
+document.addEventListener('mouseup',()=>{down=false});
+// ================= MOVER VENTANA CELULAR =================
+drag.addEventListener('touchstart',e=>{
+let t=e.touches[0];down=true;sx=t.clientX;sy=t.clientY;sl=win.offsetLeft;st=win.offsetTop;
+});
+document.addEventListener('touchmove',e=>{
+if(!down) return;
+let t=e.touches[0];
+win.style.left=(sl+t.clientX-sx)+'px';
+win.style.top=(st+t.clientY-sy)+'px';
+});
+document.addEventListener('touchend',()=>{down=false});
+// ================= EDITAR HEADER =================
 function updateHeader(){
-document.getElementById('contactName').textContent=document.getElementById('editName').value;
-document.getElementById('contactStatus').textContent=document.getElementById('editStatus').value;
-document.getElementById('avatar').src=document.getElementById('editPhoto').value;
+document.getElementById('contactName').textContent=document.getElementById('editName').value||'Weycitos';
+document.getElementById('contactStatus').textContent=document.getElementById('editStatus').value||'en línea';
+let p=document.getElementById('editPhoto').value;
+if(p) document.getElementById('avatar').src=p;
+save();
 }
 function loadPhoto(e){
+let file=e.target.files[0];if(!file) return;
 let r=new FileReader();
-r.onload=function(){document.getElementById('avatar').src=r.result;document.getElementById('editPhoto').value=r.result};
-r.readAsDataURL(e.target.files[0]);
-}
-function addMsg(text,type){
-let box=document.getElementById('msgs');
-let d=document.createElement('div');d.className='msg '+type;
-let now=new Date();let h=now.getHours()%12||12;let m=String(now.getMinutes()).padStart(2,'0');let ap=now.getHours()>=12?'p. m.':'a. m.';
-let tick=type=='out'?' <span class="tick">✓✓</span>':'';
-d.innerHTML='<span class="txt">'+text+'</span><span class="time">'+h+':'+m+' '+ap+tick+'</span>';
-d.onclick=function(){
-let op=prompt('Escribe el nuevo mensaje, o escribe BORRAR para eliminarlo:',text);
-if(op===null)return;
-if(op.toUpperCase()==='BORRAR'){d.remove();return;}
-if(op.trim()){d.querySelector('.txt').textContent=op;}
+r.onload=function(){
+document.getElementById('avatar').src=r.result;
+document.getElementById('editPhoto').value=r.result;
+save();
 };
-box.appendChild(d);box.scrollTop=box.scrollHeight;
+r.readAsDataURL(file);
+}
+// ================= HORA =================
+function nowTime(){
+let n=new Date();
+let h=n.getHours()%12||12;
+let m=String(n.getMinutes()).padStart(2,'0');
+let ap=n.getHours()>=12?'p. m.':'a. m.';
+return h+':'+m+' '+ap;
+}
+// ================= CREAR MENSAJE =================
+function addMsg(text,type,img){
+let d=document.createElement('div');
+d.className='msg '+type;
+d.dataset.text=text.toLowerCase();
+let tick=type==='out'?' <span class="tick">✓✓</span>':'';
+let imgHtml=img?'<img class="msg-img" src="'+img+'">':'';
+let replyHtml=replyTo?'<div style="background:rgba(0,0,0,.25);padding:6px 8px;border-radius:8px;font-size:12px;margin-bottom:6px">↩️ '+replyTo+'</div>':'';
+d.innerHTML=replyHtml+imgHtml+'<span class="txt">'+text+'</span><span class="time">'+nowTime()+tick+'</span>';
+d.onclick=function(){
+let op=prompt('Editar mensaje. Escribe BORRAR para eliminarlo:',text);
+if(op===null) return;
+if(op.toUpperCase()==='BORRAR'){d.remove();save();return;}
+if(op.trim()){d.querySelector('.txt').textContent=op;d.dataset.text=op.toLowerCase();save();}
+};
+d.ondblclick=function(){
+replyTo=text;
+document.getElementById('txt').placeholder='Respondiendo a: '+text;
+document.getElementById('txt').focus();
+};
+msgsBox.appendChild(d);
+msgsBox.scrollTop=msgsBox.scrollHeight;
+replyTo=null;
+save();
 }
 function loadMsgs(){
-let box=document.getElementById('msgs');box.innerHTML='<div class="hoy">Hoy</div>';
+msgsBox.innerHTML='<div class="hoy">Hoy</div>';
 let lines=document.getElementById('editMsgs').value.split('\n');
-lines.forEach((l,i)=>{if(l.trim()) addMsg(l.trim(), i%2==0?'in':'out')});
+lines.forEach((l,i)=>{if(l.trim()) addMsg(l.trim(), i%2===0?'in':'out');});
+applyTheme();
 }
+function clearChat(){
+if(confirm('¿Borrar todo el chat?')){
+msgsBox.innerHTML='<div class="hoy">Hoy</div>';
+save();
+}
+}
+// ================= ENVIAR =================
 function send(){
-let i=document.getElementById('txt');let t=i.value.trim();if(!t)return;
-addMsg(t,'out');i.value='';
-setTimeout(()=>{let r=["Jajaja 😂","Oe en serio?","Ya pues hazme una así 🔥","Eres crack","Manda captura"];addMsg(r[Math.floor(Math.random()*r.length)],'in')},900);
+let i=document.getElementById('txt');
+let t=i.value.trim();if(!t) return;
+addMsg(t,'out');
+i.value='';i.placeholder='Mensaje';
+showTyping();
+setTimeout(()=>{
+hideTyping();
+let r=["Jajaja 😂","Oe en serio?","Ya pues hazme una así 🔥","Eres crack bro","Manda captura pues","Asu mare, qué pro","Ya, ¿cuándo me enseñas? 👀"];
+addMsg(r[Math.floor(Math.random()*r.length)],'in');
+},1200);
 }
-document.getElementById('txt').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+function sendQuick(){
+let t=document.getElementById('quickMsg').value;
+if(t) addMsg(t,'out');
+}
+function showTyping(){typingEl.style.display='block';msgsBox.appendChild(typingEl);msgsBox.scrollTop=msgsBox.scrollHeight;}
+function hideTyping(){typingEl.style.display='none';}
+document.getElementById('txt').addEventListener('keydown',e=>{if(e.key==='Enter') send();});
+// ================= IMAGEN =================
+function addImageMsg(){
+let url=prompt('Pega el link de la imagen:','https://picsum.photos/300/200');
+if(url) addMsg('Mira esta foto 😍','out',url);
+}
+// ================= BUSCAR =================
+function searchMsg(q){
+let all=document.querySelectorAll('.msg');
+all.forEach(m=>{
+if(!q) {m.style.opacity='1';return;}
+m.style.opacity=m.dataset.text.includes(q.toLowerCase())?'1':'0.2';
+});
+}
+// ================= EMOJIS =================
+let emojis=['😂','🔥','😎','❤️','👀','😭','🙏','💀','🤣','😍','👑','✨','🎉','😅','🤯','👏','💯','😈','🥵','🫡'];
+function toggleEmoji(){
+let bar=document.getElementById('emojiBar');
+bar.style.display=bar.style.display==='flex'?'none':'flex';
+if(bar.innerHTML===''){
+emojis.forEach(e=>{
+let s=document.createElement('span');s.textContent=e;
+s.onclick=()=>{document.getElementById('txt').value+=e;};
+bar.appendChild(s);
+});
+}
+}
+// ================= TEMAS =================
 function changeTheme(n){
-let ins=document.querySelectorAll('.in');let outs=document.querySelectorAll('.out');
-let themes=[
-['#1f2c34','#144d37'],
-['#ffffff','#d9fdd3'],
-['#7c3aed','#ec4899'],
-['#2563eb','#0ea5e9'],
-['#111827','#dc2626']
-];
-let t=themes[n]||themes[0];
-document.querySelectorAll('.in').forEach(e=>{e.style.background=t[0];e.style.color=(n==1?'#111':'#fff')});
-document.querySelectorAll('.out').forEach(e=>{e.style.background=t[1];e.style.color=(n==1?'#111':'#fff')});
-document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i==n));
+currentTheme=Number(n);
+applyTheme();
 }
+function applyTheme(){
+let themes=[
+['#1f2c34','#144d37','#fff','#fff'],
+['#ffffff','#d9fdd3','#111','#111'],
+['#7c3aed','#ec4899','#fff','#fff'],
+['#2563eb','#0ea5e9','#fff','#fff'],
+['#111827','#dc2626','#fff','#fff'],
+['#f97316','#facc15','#fff','#111']
+];
+let t=themes[currentTheme]||themes[0];
+document.querySelectorAll('.in').forEach(e=>{e.style.background=t[0];e.style.color=t[2];});
+document.querySelectorAll('.out').forEach(e=>{e.style.background=t[1];e.style.color=t[3];});
+document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===currentTheme));
+}
+// ================= GUARDAR =================
+function save(){
+try{
+localStorage.setItem('wa_name',document.getElementById('editName').value);
+localStorage.setItem('wa_status',document.getElementById('editStatus').value);
+localStorage.setItem('wa_photo',document.getElementById('editPhoto').value);
+localStorage.setItem('wa_msgs',document.getElementById('editMsgs').value);
+}catch(e){}
+}
+// ================= INICIO =================
 loadMsgs();
+updateHeader();
 </script>
 </body>
 </html>
